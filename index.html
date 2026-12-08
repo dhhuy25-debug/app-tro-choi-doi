@@ -1,0 +1,2838 @@
+<!doctype html>
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trực Thăng Giải Cứu Đồng Đội</title>
+    <meta name="description" content="Trò chơi giáo dục đối kháng lớp học 2 đội Phi Đội Đỏ vs Phi Đội Xanh thi đua điều khiển trực thăng giải cứu đồng đội.">
+    <meta property="og:title" content="Trực Thăng Giải Cứu Đồng Đội">
+    <meta property="og:description" content="Trò chơi giáo dục đối kháng lớp học 2 đội Phi Đội Đỏ vs Phi Đội Xanh thi đua điều khiển trực thăng giải cứu đồng đội.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Outfit"', 'system-ui', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+            colors: {
+              command: {
+                bg: '#060B16',
+                surface: '#0D1628',
+                elevated: '#132038',
+                border: 'rgba(148, 163, 184, 0.16)',
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        background-color: #060b16;
+        color: #f1f5f9;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        letter-spacing: 0.01em;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      .radar-grid {
+        background-image:
+          linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        background-size: 36px 36px;
+      }
+      .custom-scroll::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .custom-scroll::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.6);
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.45);
+        border-radius: 4px;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(148, 163, 184, 0.65);
+      }
+      .answer-btn {
+        transition:
+          transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 150ms ease,
+          border-color 150ms ease,
+          opacity 150ms ease;
+      }
+      .answer-btn:not(:disabled):active {
+        transform: scale(0.985);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .answer-btn {
+          transition: none;
+        }
+      }
+      @media (min-width: 1024px) {
+        .arena-grid {
+          grid-template-columns: minmax(290px, 1fr) minmax(380px, 1.45fr) minmax(290px, 1fr);
+        }
+      }
+    </style>
+  <script src="/_aistudio-iframe.js?v=659ba4cc"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4/dist/html2canvas-pro.min.js" integrity="sha384-o5pmYZiuPzDOMe4kzsNTJgIO+GR+a8k+9HFsHv+7q8aIhwuzT0fp0/T/L32ogwFE" crossorigin="anonymous"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:"JetBrains Mono", ui-monospace, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-60{max-height:15rem}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.min-h-0{min-height:0px}.min-h-\[2\.6rem\]{min-height:2.6rem}.min-h-\[220px\]{min-height:220px}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[140px\]{max-width:140px}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.origin-left{transform-origin:left}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-rows-4{grid-template-rows:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.text-balance{text-wrap:balance}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-sm{border-radius:0.125rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400\/35{border-color:rgb(251 191 36 / 0.35)}.border-blue-400\/40{border-color:rgb(96 165 250 / 0.4)}.border-blue-500\/20{border-color:rgb(59 130 246 / 0.2)}.border-blue-500\/30{border-color:rgb(59 130 246 / 0.3)}.border-blue-500\/35{border-color:rgb(59 130 246 / 0.35)}.border-blue-500\/40{border-color:rgb(59 130 246 / 0.4)}.border-red-400\/40{border-color:rgb(248 113 113 / 0.4)}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-red-500\/35{border-color:rgb(239 68 68 / 0.35)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-sky-400\/50{border-color:rgb(56 189 248 / 0.5)}.border-sky-500\/40{border-color:rgb(14 165 233 / 0.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-600\/60{border-color:rgb(71 85 105 / 0.6)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/60{border-color:rgb(51 65 85 / 0.6)}.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}.border-slate-700\/80{border-color:rgb(51 65 85 / 0.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-command-bg{--tw-bg-opacity:1;background-color:rgb(6 11 22 / var(--tw-bg-opacity, 1))}.bg-\[\#060D1A\]{--tw-bg-opacity:1;background-color:rgb(6 13 26 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-500\/20{background-color:rgb(59 130 246 / 0.2)}.bg-blue-950\/30{background-color:rgb(23 37 84 / 0.3)}.bg-blue-950\/40{background-color:rgb(23 37 84 / 0.4)}.bg-command-surface{--tw-bg-opacity:1;background-color:rgb(13 22 40 / var(--tw-bg-opacity, 1))}.bg-command-surface\/90{background-color:rgb(13 22 40 / 0.9)}.bg-command-surface\/95{background-color:rgb(13 22 40 / 0.95)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-500\/20{background-color:rgb(239 68 68 / 0.2)}.bg-red-950\/30{background-color:rgb(69 10 10 / 0.3)}.bg-red-950\/40{background-color:rgb(69 10 10 / 0.4)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-sky-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-\[\#060B16\]\/75{--tw-gradient-from:rgb(6 11 22 / 0.75) var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 11 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#060B16\]\/55{--tw-gradient-to:rgb(6 11 22 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(6 11 22 / 0.55) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#060B16\]\/90{--tw-gradient-to:rgb(6 11 22 / 0.9) var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.text-center{text-align:center}.text-right{text-align:right}.font-display{font-family:"Outfit", system-ui, sans-serif}.font-mono{font-family:"JetBrains Mono", ui-monospace, monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-red-200{--tw-text-opacity:1;color:rgb(254 202 202 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.accent-emerald-400{accent-color:#34d399}.accent-sky-400{accent-color:#38bdf8}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-500\/25{--tw-shadow-color:rgb(16 185 129 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-500{transition-duration:500ms}.selection\:bg-sky-500\/30 *::selection{background-color:rgb(14 165 233 / 0.3)}.selection\:bg-sky-500\/30::selection{background-color:rgb(14 165 233 / 0.3)}.placeholder\:text-slate-600::placeholder{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-400:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-500\/25:hover{background-color:rgb(14 165 233 / 0.25)}.hover\:bg-sky-500\/30:hover{background-color:rgb(14 165 233 / 0.3)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700\/90:hover{background-color:rgb(51 65 85 / 0.9)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-emerald-200:hover{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.hover\:text-sky-200:hover{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-blue-400:focus{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.focus\:border-red-400:focus{--tw-border-opacity:1;border-color:rgb(248 113 113 / var(--tw-border-opacity, 1))}.focus\:border-sky-400:focus{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus-visible\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus-visible\:ring-emerald-300:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(110 231 183 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-sky-400:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(56 189 248 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:max-w-\[200px\]{max-width:200px}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-3{gap:0.75rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width: 1280px){.xl\:inline{display:inline}.xl\:text-2xl{font-size:1.5rem;line-height:2rem}}</style></head>
+  <body class="bg-command-bg text-slate-100 min-h-screen selection:bg-sky-500/30">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden radar-grid">
+      <canvas id="home-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80" aria-hidden="true"></canvas>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#060B16]/75 via-[#060B16]/55 to-[#060B16]/90 pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Bar -->
+      <header class="relative z-10 w-full max-w-7xl mx-auto px-6 py-4 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-3 whitespace-nowrap shrink-0">
+          <svg class="w-7 h-7 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+            <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path>
+            <path d="M12 3v9l6.5 3.5"></path>
+          </svg>
+          <span class="font-display font-bold text-lg tracking-tight text-white">
+            Trực Thăng Giải Cứu Đồng Đội
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="btn-download-html" type="button" class="px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-200 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Tải 1 file HTML</span>
+          </button>
+          <button id="btn-home-setup" type="button" class="px-4 py-2 rounded-lg border border-sky-500/40 bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Cài đặt &amp; Câu hỏi</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero Content -->
+      <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col justify-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2 text-sm text-sky-300 font-medium">
+              <span>Game đối kháng lớp học 2 đội</span>
+              <span aria-hidden="true" class="text-slate-500">·</span>
+              <span id="home-meta-summary" class="text-slate-300 tabular-nums">
+                10 câu hỏi · 15 giây/câu · Cả 2 đội cùng trả lời
+              </span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.1] text-balance">
+              Trực Thăng Giải Cứu Đồng Đội
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Hai phi đội cứu hộ thi đua giải mã câu hỏi để điều khiển trực thăng hạ dây tời kéo đồng đội
+              đang mắc kẹt trên các đảo nguy hiểm trở về căn cứ an toàn.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button id="btn-start-game" type="button" class="px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-lg shadow-lg shadow-emerald-500/25 transition-all flex items-center gap-3 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span>Bắt đầu giải cứu</span>
+              </button>
+
+              <button id="btn-open-questions" type="button" class="px-6 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-600/60 text-white font-semibold text-base transition-colors whitespace-nowrap flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+                <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Soạn / Nhập câu hỏi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Squadron & Controls Briefing Card -->
+          <div class="lg:col-span-5 bg-command-surface/90 border border-slate-700/60 rounded-2xl p-6 space-y-5">
+            <h2 class="font-display font-bold text-lg text-white">Điều khiển song song &amp; Chống nhìn bài</h2>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-xl bg-red-950/40 border border-red-500/35 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span id="home-red-name" class="font-display font-bold text-red-300 text-base truncate">
+                    Phi Đội Đỏ
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300">Phím tắt bên trái:</p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono font-bold text-center text-sm">
+                  <span class="py-1.5 rounded bg-red-500/20 border border-red-400/40 text-red-200">1</span>
+                  <span class="py-1.5 rounded bg-red-500/20 border border-red-400/40 text-red-200">2</span>
+                  <span class="py-1.5 rounded bg-red-500/20 border border-red-400/40 text-red-200">3</span>
+                  <span class="py-1.5 rounded bg-red-500/20 border border-red-400/40 text-red-200">4</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-blue-950/40 border border-blue-500/35 p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span id="home-blue-name" class="font-display font-bold text-blue-300 text-base truncate">
+                    Phi Đội Xanh
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300">Phím tắt bên phải:</p>
+                <div class="grid grid-cols-4 gap-1.5 font-mono font-bold text-center text-sm">
+                  <span class="py-1.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-200">7</span>
+                  <span class="py-1.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-200">8</span>
+                  <span class="py-1.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-200">9</span>
+                  <span class="py-1.5 rounded bg-blue-500/20 border border-blue-400/40 text-blue-200">0</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 pt-1 border-t border-slate-800">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5" aria-hidden="true">✓</span>
+                <span>Thứ tự A, B, C, D ở 2 đội tự động xáo trộn độc lập ở mỗi câu để chống nhìn bài.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5" aria-hidden="true">✓</span>
+                <span>Hỗ trợ bấm phím đồng thời trên bàn phím (cả khi bật bộ gõ tiếng Việt) hoặc chạm màn hình.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold mt-0.5" aria-hidden="true">✓</span>
+                <span>Trả lời đúng: trực thăng lao tới kéo 1 đồng đội lên khoang và tiến về căn cứ đích.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+
+      <footer class="relative z-10 max-w-7xl w-full mx-auto px-6 py-3 flex items-center justify-between text-xs text-slate-400 border-t border-white/5">
+        <span>Phù hợp màn hình máy chiếu 1366×768 &amp; 1920×1080</span>
+        <span>Âm thanh tổng hợp Web Audio · Không cần Internet khi đã tải trang</span>
+      </footer>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="hidden h-screen w-full flex flex-col overflow-hidden bg-command-bg radar-grid">
+      <!-- TOP HEADER -->
+      <header class="h-14 shrink-0 px-3 sm:px-5 bg-command-surface/95 border-b border-slate-800 flex items-center justify-between gap-3">
+        <!-- Red Team Scoreboard (Left) -->
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div class="w-2.5 h-9 rounded-sm bg-red-500 shrink-0" aria-hidden="true"></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="hud-red-name" class="font-display font-bold text-sm sm:text-base text-red-300 truncate max-w-[140px] sm:max-w-[200px]">
+                Phi Đội Đỏ
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-200 tabular-nums whitespace-nowrap">
+              <span id="hud-red-score" class="font-bold text-white">0</span> điểm
+              <span class="text-slate-500 mx-1">|</span>
+              <span id="hud-red-rescued" class="font-bold text-emerald-400">0/10</span> đồng đội
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Controls & Timer -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 font-display font-bold text-xs sm:text-sm text-sky-300 tabular-nums whitespace-nowrap">
+            CÂU <span id="hud-q-current">1</span> / <span id="hud-q-total">10</span>
+          </div>
+
+          <div id="hud-timer-box" class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 flex items-center gap-1.5 font-mono font-bold text-sm sm:text-base text-emerald-400 tabular-nums whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="hud-timer-text">15s</span>
+          </div>
+
+          <button id="btn-sound-toggle" type="button" title="Bật / Tắt âm thanh" class="h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <svg id="icon-sound-on" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="hidden w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span class="hidden xl:inline" id="label-sound">Âm thanh</span>
+          </button>
+
+          <button id="btn-pause-toggle" type="button" title="Tạm dừng" class="h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <span class="hidden xl:inline">Tạm dừng</span>
+          </button>
+
+          <button id="btn-game-settings" type="button" title="Cài đặt / Trang chủ" class="h-9 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="hidden xl:inline">Trang chủ</span>
+          </button>
+        </div>
+
+        <!-- Blue Team Scoreboard (Right) -->
+        <div class="flex items-center justify-end gap-3 min-w-0 flex-1 text-right">
+          <div class="min-w-0">
+            <div class="flex items-center justify-end gap-2">
+              <span id="hud-blue-name" class="font-display font-bold text-sm sm:text-base text-blue-300 truncate max-w-[140px] sm:max-w-[200px]">
+                Phi Đội Xanh
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-200 tabular-nums whitespace-nowrap">
+              <span id="hud-blue-score" class="font-bold text-white">0</span> điểm
+              <span class="text-slate-500 mx-1">|</span>
+              <span id="hud-blue-rescued" class="font-bold text-emerald-400">0/10</span> đồng đội
+            </div>
+          </div>
+          <div class="w-2.5 h-9 rounded-sm bg-blue-500 shrink-0" aria-hidden="true"></div>
+        </div>
+      </header>
+
+      <!-- QUESTION AREA (TOP CENTER) -->
+      <div class="shrink-0 px-3 sm:px-5 pt-2.5 pb-1.5">
+        <div class="max-w-6xl mx-auto bg-command-surface border border-slate-700/70 rounded-xl px-4 sm:px-6 pt-2.5 pb-3 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
+            <div class="flex items-center gap-2 font-medium">
+              <span class="text-slate-400">Độ khó:</span>
+              <span id="q-difficulty" class="font-semibold text-emerald-400">Dễ</span>
+              <span class="text-slate-600" aria-hidden="true">·</span>
+              <span id="q-points" class="font-semibold text-amber-300 tabular-nums">+10 điểm</span>
+              <span id="q-speed-note" class="text-slate-400 text-xs hidden sm:inline">
+                (+ tối đa 5 điểm tốc độ)
+              </span>
+            </div>
+            <div id="q-mode-label" class="text-xs text-slate-400 font-medium">
+              Chế độ: Cả 2 đội cùng trả lời
+            </div>
+          </div>
+
+          <h2 id="q-text" class="font-display font-bold text-lg sm:text-xl xl:text-2xl text-white leading-snug text-center text-balance min-h-[2.6rem] flex items-center justify-center">
+            Đang tải câu hỏi...
+          </h2>
+
+          <!-- Smooth Countdown Bar -->
+          <div class="mt-2.5 w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div id="q-timer-bar" class="h-full w-full bg-emerald-500 origin-left transition-colors duration-200" style="transform: scaleX(1)"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-COLUMN ARENA BODY -->
+      <main class="flex-1 min-h-0 px-3 sm:px-5 pb-3 pt-1 grid grid-cols-1 lg:grid-cols-3 arena-grid gap-3">
+        <!-- LEFT COLUMN: RED SQUADRON -->
+        <section aria-label="Bảng trả lời Phi Đội Đỏ" class="flex flex-col min-h-0 bg-command-surface/95 border border-red-500/30 rounded-xl p-3">
+          <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-red-500/20">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-display font-bold text-base text-red-300 truncate" id="panel-red-name">
+                Phi Đội Đỏ
+              </span>
+              <span class="text-xs font-mono text-slate-400 whitespace-nowrap">[1 · 2 · 3 · 4]</span>
+            </div>
+            <span id="red-status" class="text-xs sm:text-sm font-semibold text-amber-300 whitespace-nowrap shrink-0">
+              Đang chọn...
+            </span>
+          </div>
+
+          <div id="red-options" class="flex-1 min-h-0 grid grid-rows-4 gap-2"></div>
+        </section>
+
+        <!-- CENTER COLUMN: RESCUE STAGE -->
+        <section aria-label="Sân khấu giải cứu đồng đội" class="flex flex-col min-h-0 bg-command-surface border border-slate-700/70 rounded-xl overflow-hidden">
+          <!-- Tactical Campaign Message Bar -->
+          <div class="shrink-0 px-4 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+              <p id="stage-status-msg" class="text-xs sm:text-sm font-semibold text-slate-100 truncate">
+                Sẵn sàng xuất kích giải cứu đồng đội!
+              </p>
+            </div>
+            <span id="stage-remaining-msg" class="text-xs text-slate-400 tabular-nums whitespace-nowrap shrink-0">
+              Còn 10 đồng đội
+            </span>
+          </div>
+
+          <!-- Canvas Animation Stage -->
+          <div id="canvas-wrap" class="relative flex-1 min-h-[220px] w-full bg-[#060D1A]">
+            <canvas id="rescue-canvas" class="block w-full h-full"></canvas>
+          </div>
+
+          <!-- Bottom Tactical Base Progress Bar -->
+          <div class="shrink-0 px-4 py-2 bg-slate-900/90 border-t border-slate-800 flex items-center gap-3 text-xs tabular-nums">
+            <div class="flex items-center gap-2 flex-1">
+              <span class="font-semibold text-red-300 whitespace-nowrap" id="track-red-label">Đỏ</span>
+              <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div id="track-red-bar" class="h-full bg-red-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span id="track-red-count" class="text-slate-300 font-mono font-bold">0</span>
+            </div>
+
+            <div class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/35 text-amber-300 font-display font-bold whitespace-nowrap">
+              CĂN CỨ H
+            </div>
+
+            <div class="flex items-center gap-2 flex-1">
+              <span id="track-blue-count" class="text-slate-300 font-mono font-bold">0</span>
+              <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden flex justify-end">
+                <div id="track-blue-bar" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <span class="font-semibold text-blue-300 whitespace-nowrap" id="track-blue-label">Xanh</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: BLUE SQUADRON -->
+        <section aria-label="Bảng trả lời Phi Đội Xanh" class="flex flex-col min-h-0 bg-command-surface/95 border border-blue-500/30 rounded-xl p-3">
+          <div class="shrink-0 flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-blue-500/20">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-display font-bold text-base text-blue-300 truncate" id="panel-blue-name">
+                Phi Đội Xanh
+              </span>
+              <span class="text-xs font-mono text-slate-400 whitespace-nowrap">[7 · 8 · 9 · 0]</span>
+            </div>
+            <span id="blue-status" class="text-xs sm:text-sm font-semibold text-amber-300 whitespace-nowrap shrink-0">
+              Đang chọn...
+            </span>
+          </div>
+
+          <div id="blue-options" class="flex-1 min-h-0 grid grid-rows-4 gap-2"></div>
+        </section>
+      </main>
+
+      <!-- PAUSE OVERLAY -->
+      <div id="overlay-pause" class="hidden fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-command-surface border border-slate-700 rounded-2xl p-6 text-center space-y-5 shadow-2xl">
+          <h3 class="font-display font-bold text-2xl text-white">Chiến dịch đang tạm dừng</h3>
+          <p class="text-sm text-slate-300">
+            Đồng hồ và thao tác chọn đáp án của cả hai phi đội đang được tạm khóa.
+          </p>
+          <div class="flex flex-col gap-2.5 pt-2">
+            <button id="btn-resume-game" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-base transition-colors">
+              Tiếp tục chiến dịch
+            </button>
+            <button id="btn-pause-restart" type="button" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm transition-colors">
+              Chơi lại từ câu 1
+            </button>
+            <button id="btn-pause-home" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-sm transition-colors">
+              Về trang chủ
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VICTORY SCREEN ==================== -->
+    <section id="screen-victory" class="hidden relative min-h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden bg-command-bg">
+      <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 w-full max-w-4xl bg-command-surface/95 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="text-center space-y-2">
+          <p class="text-sm font-semibold text-amber-300">Tổng kết chiến dịch cứu hộ</p>
+          <h2 id="victory-headline" class="font-display font-extrabold text-3xl sm:text-5xl text-white text-balance">
+            Phi Đội Đỏ Chiến Thắng!
+          </h2>
+          <p id="victory-subtext" class="text-slate-300 text-sm sm:text-base">
+            Xuất sắc hoàn thành nhiệm vụ giải cứu đồng đội trở về căn cứ.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Red Final Card -->
+          <div id="victory-red-card" class="rounded-xl bg-red-950/30 border border-red-500/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="victory-red-name" class="font-display font-bold text-xl text-red-300">Phi Đội Đỏ</h3>
+              <span id="victory-red-crown" class="hidden text-xs font-bold px-2.5 py-1 rounded bg-amber-400 text-slate-950">
+                QUÁN QUÂN
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-slate-900/70 rounded-lg p-3">
+                <div class="text-xs text-slate-400">Đồng đội đã cứu</div>
+                <div id="victory-red-rescued" class="font-display font-extrabold text-2xl text-emerald-400 tabular-nums">
+                  0 / 10
+                </div>
+              </div>
+              <div class="bg-slate-900/70 rounded-lg p-3">
+                <div class="text-xs text-slate-400">Tổng điểm</div>
+                <div id="victory-red-score" class="font-display font-extrabold text-2xl text-white tabular-nums">
+                  0
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blue Final Card -->
+          <div id="victory-blue-card" class="rounded-xl bg-blue-950/30 border border-blue-500/40 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="victory-blue-name" class="font-display font-bold text-xl text-blue-300">Phi Đội Xanh</h3>
+              <span id="victory-blue-crown" class="hidden text-xs font-bold px-2.5 py-1 rounded bg-amber-400 text-slate-950">
+                QUÁN QUÂN
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-slate-900/70 rounded-lg p-3">
+                <div class="text-xs text-slate-400">Đồng đội đã cứu</div>
+                <div id="victory-blue-rescued" class="font-display font-extrabold text-2xl text-emerald-400 tabular-nums">
+                  0 / 10
+                </div>
+              </div>
+              <div class="bg-slate-900/70 rounded-lg p-3">
+                <div class="text-xs text-slate-400">Tổng điểm</div>
+                <div id="victory-blue-score" class="font-display font-extrabold text-2xl text-white tabular-nums">
+                  0
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btn-play-again" type="button" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-base transition-colors whitespace-nowrap">
+            Chơi lại
+          </button>
+          <button id="btn-review-answers" type="button" class="px-6 py-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-200 font-semibold text-base transition-colors whitespace-nowrap">
+            Xem lại đáp án
+          </button>
+          <button id="btn-victory-home" type="button" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-base transition-colors whitespace-nowrap">
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEW ANSWERS MODAL ==================== -->
+    <div id="modal-review" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-4xl max-h-[88vh] flex flex-col bg-command-surface border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-xl text-white">Bảng xem lại đáp án từng câu</h3>
+          <button id="btn-close-review" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium">
+            Đóng
+          </button>
+        </div>
+        <div id="review-list" class="flex-1 overflow-y-auto custom-scroll p-6 space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TEACHER SETUP & QUESTION MANAGER MODAL ==================== -->
+    <div id="modal-setup" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-5xl max-h-[90vh] flex flex-col bg-command-surface border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-bold text-xl text-white">Trung tâm Thiết lập Giáo viên</h3>
+            <p class="text-xs text-slate-400">Tùy chỉnh tên đội, luật chơi và nhập nhanh bộ câu hỏi mọi môn học</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex items-center bg-slate-900 p-1 rounded-lg border border-slate-700">
+              <button id="tab-btn-settings" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-colors whitespace-nowrap">
+                Cài đặt trận đấu
+              </button>
+              <button id="tab-btn-questions" type="button" class="px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap">
+                Bộ câu hỏi (<span id="setup-q-count">10</span>)
+              </button>
+            </div>
+            <button id="btn-close-setup" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium whitespace-nowrap">
+              Đóng
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-6">
+          <!-- TAB 1: MATCH SETTINGS -->
+          <div id="tab-panel-settings" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label for="input-red-name" class="block text-sm font-semibold text-red-300">
+                  Tên đội bên trái (Phím 1, 2, 3, 4)
+                </label>
+                <input id="input-red-name" type="text" maxlength="24" value="Phi Đội Đỏ" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-red-400">
+              </div>
+
+              <div class="space-y-2">
+                <label for="input-blue-name" class="block text-sm font-semibold text-blue-300">
+                  Tên đội bên phải (Phím 7, 8, 9, 0)
+                </label>
+                <input id="input-blue-name" type="text" maxlength="24" value="Phi Đội Xanh" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-blue-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="input-time-limit" class="text-sm font-semibold text-slate-200">
+                    Thời gian mỗi câu
+                  </label>
+                  <span id="label-time-limit" class="font-mono font-bold text-sky-300 tabular-nums">15 giây</span>
+                </div>
+                <input id="input-time-limit" type="range" min="5" max="30" step="1" value="15" class="w-full accent-sky-400 cursor-pointer">
+                <div class="flex justify-between text-xs text-slate-500 tabular-nums">
+                  <span>5 giây</span>
+                  <span>15 giây</span>
+                  <span>30 giây</span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="block text-sm font-semibold text-slate-200">Chế độ thi đấu</span>
+                <div class="grid grid-cols-1 gap-2">
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer hover:border-slate-500">
+                    <input type="radio" name="game-mode" value="simultaneous" checked="" class="mt-1 accent-sky-400">
+                    <div>
+                      <div class="text-sm font-semibold text-white">Cả 2 đội cùng trả lời</div>
+                      <div class="text-xs text-slate-400">
+                        Mỗi đội khóa đáp án riêng, kết quả lộ diện khi cả 2 đã chọn hoặc hết giờ.
+                      </div>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer hover:border-slate-500">
+                    <input type="radio" name="game-mode" value="fastest" class="mt-1 accent-sky-400">
+                    <div>
+                      <div class="text-sm font-semibold text-white">Đội nhanh nhất giành quyền cứu</div>
+                      <div class="text-xs text-slate-400">
+                        Đội bấm trước chốt kết quả ngay lập tức; nếu đúng được cứu đồng đội, nếu sai mất lượt câu đó.
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-white">Cộng điểm thưởng tốc độ</div>
+                  <div class="text-xs text-slate-400">Cộng thêm 1–5 điểm nếu trả lời nhanh</div>
+                </div>
+                <input id="input-speed-bonus" type="checkbox" checked="" class="w-5 h-5 accent-emerald-400">
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-900 border border-slate-700 cursor-pointer">
+                <div>
+                  <div class="text-sm font-semibold text-white">Xáo trộn thứ tự câu hỏi</div>
+                  <div class="text-xs text-slate-400">Đảo ngẫu nhiên danh sách câu hỏi khi bắt đầu</div>
+                </div>
+                <input id="input-shuffle-questions" type="checkbox" class="w-5 h-5 accent-emerald-400">
+              </label>
+            </div>
+          </div>
+
+          <!-- TAB 2: QUESTION MANAGER & BULK IMPORT -->
+          <div id="tab-panel-questions" class="hidden space-y-5">
+            <!-- Subject Presets -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-slate-200">Nạp nhanh bộ câu hỏi mẫu theo môn:</span>
+                <button id="btn-download-sample" type="button" class="text-xs font-semibold text-sky-300 hover:text-sky-200 underline">
+                  Tải file mẫu (.txt)
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-preset="general" class="preset-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white">
+                  10 câu Kiến thức tổng hợp (Mặc định)
+                </button>
+                <button type="button" data-preset="math" class="preset-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white">
+                  Mẫu Toán học (6 câu)
+                </button>
+                <button type="button" data-preset="science" class="preset-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white">
+                  Mẫu Khoa học (6 câu)
+                </button>
+                <button type="button" data-preset="english" class="preset-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white">
+                  Mẫu Tiếng Anh (6 câu)
+                </button>
+              </div>
+            </div>
+
+            <!-- Bulk Import -->
+            <div class="rounded-xl bg-slate-900/90 border border-slate-700 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-sm text-white">
+                  Nhập hàng loạt (Dán danh sách câu hỏi · JSON · CSV)
+                </h4>
+                <span class="text-xs text-slate-400">
+                  Mỗi dòng: <code class="text-sky-300">Câu hỏi | A | B | C | D | Đúng (A/B/C/D) | Độ khó</code>
+                </span>
+              </div>
+
+              <textarea id="input-bulk-questions" rows="6" placeholder="Ví dụ:
+Thủ đô của Việt Nam là thành phố nào? | TP. Hồ Chí Minh | Hà Nội | Đà Nẵng | Huế | B | Dễ
+12 × 15 bằng bao nhiêu? | 160 | 175 | 180 | 190 | C | Trung bình" class="w-full p-3 rounded-lg bg-slate-950 border border-slate-700 text-xs sm:text-sm font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-sky-400"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <span id="bulk-parse-feedback" class="text-xs text-slate-400">
+                  Hỗ trợ dấu gạch đứng (|), CSV hoặc mảng JSON.
+                </span>
+                <div class="flex items-center gap-2">
+                  <button id="btn-bulk-append" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-slate-200">
+                    Thêm vào danh sách
+                  </button>
+                  <button id="btn-bulk-replace" type="button" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold">
+                    Thay thế toàn bộ câu hỏi
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Questions List -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-sm text-white">
+                  Danh sách câu hỏi đang sử dụng (<span id="active-q-count" class="tabular-nums">10</span> câu)
+                </h4>
+                <button id="btn-export-current-txt" type="button" class="text-xs text-emerald-300 hover:text-emerald-200 font-semibold">
+                  Đưa lên ô nhập để chỉnh sửa
+                </button>
+              </div>
+              <div id="setup-question-list" class="space-y-2 max-h-60 overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/60 flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-400">Mọi thay đổi được lưu tự động cho phiên thi đấu hiện tại.</span>
+          <div class="flex items-center gap-2.5">
+            <button id="btn-save-and-play" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-sm transition-colors whitespace-nowrap">
+              Lưu &amp; Vào chơi ngay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // Capture pristine initial HTML for offline single-file export
+        const PRISTINE_HTML = '<!doctype html>\n' + document.documentElement.outerHTML;
+
+        // ==================== PRESET QUESTION BANKS ====================
+        const PRESETS = {
+          general: [
+            {
+              question: 'Hành tinh nào lớn nhất trong Hệ Mặt Trời của chúng ta?',
+              options: ['Sao Thổ', 'Sao Mộc', 'Sao Thiên Vương', 'Trái Đất'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Nước tinh khiết sôi ở nhiệt độ bao nhiêu độ C (ở áp suất chuẩn 1 atm)?',
+              options: ['90°C', '95°C', '100°C', '120°C'],
+              correctIndex: 2,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Bộ phận nào của cây xanh thực hiện quá trình quang hợp mạnh nhất?',
+              options: ['Rễ cây', 'Thân cây', 'Lá cây', 'Vỏ cây'],
+              correctIndex: 2,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Quần đảo Trường Sa của Việt Nam thuộc tỉnh/thành phố nào?',
+              options: ['Tỉnh Khánh Hòa', 'Tỉnh Quảng Ngãi', 'TP. Đà Nẵng', 'Tỉnh Bà Rịa - Vũng Tàu'],
+              correctIndex: 0,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Khí nào chiếm tỉ lệ thể tích lớn nhất trong không khí?',
+              options: ['Khí Oxy (O₂)', 'Khí Nitơ (N₂)', 'Khí Carbonic (CO₂)', 'Hơi nước'],
+              correctIndex: 1,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Nếu 1 hình vuông có chu vi là 36 cm, diện tích của hình vuông đó là bao nhiêu?',
+              options: ['36 cm²', '72 cm²', '81 cm²', '144 cm²'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Vị anh hùng dân tộc nào đã lãnh đạo chiến thắng trên sông Bạch Đằng năm 938?',
+              options: ['Lý Thường Kiệt', 'Trần Hưng Đạo', 'Ngô Quyền', 'Lê Lợi'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Âm thanh KHÔNG thể truyền qua môi trường nào sau đây?',
+              options: ['Chất rắn', 'Chất lỏng', 'Chất khí', 'Chân không'],
+              correctIndex: 3,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Trong tin học, 1 Kilobyte (KB) theo hệ nhị phân bằng bao nhiêu Byte?',
+              options: ['1000 Byte', '1024 Byte', '512 Byte', '2048 Byte'],
+              correctIndex: 1,
+              difficulty: 'Khó',
+            },
+            {
+              question: 'Loài động vật có vú nào duy nhất có khả năng bay thực sự (không chỉ lượn)?',
+              options: ['Sóc bay', 'Chim cánh cụt', 'Dơi', 'Đà điểu'],
+              correctIndex: 2,
+              difficulty: 'Khó',
+            },
+          ],
+          math: [
+            {
+              question: 'Giá trị của biểu thức 25 + 15 × 2 bằng bao nhiêu?',
+              options: ['80', '55', '65', '70'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Số nguyên tố chẵn duy nhất là số nào?',
+              options: ['0', '2', '4', '6'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Tổng số đo ba góc trong một tam giác bất kỳ bằng bao nhiêu độ?',
+              options: ['90°', '180°', '270°', '360°'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Tìm x biết: 3x − 7 = 20',
+              options: ['x = 7', 'x = 8', 'x = 9', 'x = 10'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Một ô tô đi với vận tốc 60 km/h trong 2 giờ 30 phút. Quãng đường đi được là:',
+              options: ['120 km', '140 km', '150 km', '180 km'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Phân số nào sau đây bằng 75%?',
+              options: ['2/3', '3/4', '4/5', '5/8'],
+              correctIndex: 1,
+              difficulty: 'Khó',
+            },
+          ],
+          science: [
+            {
+              question: 'Cơ quan nào bơm máu đi nuôi khắp cơ thể con người?',
+              options: ['Phổi', 'Gan', 'Tim', 'Dạ dày'],
+              correctIndex: 2,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Ánh sáng Mặt Trời mất khoảng bao lâu để truyền tới Trái Đất?',
+              options: ['Khoảng 8 giây', 'Khoảng 8 phút', 'Khoảng 8 giờ', 'Khoảng 1 ngày'],
+              correctIndex: 1,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Kim loại nào ở trạng thái lỏng ở nhiệt độ phòng?',
+              options: ['Nhôm', 'Đồng', 'Thủy ngân', 'Sắt'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Hiện tượng nước chuyển từ thể lỏng sang thể hơi gọi là gì?',
+              options: ['Ngưng tụ', 'Bay hơi', 'Đông đặc', 'Nóng chảy'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Vitamin nào được tổng hợp chủ yếu khi da tiếp xúc với ánh nắng nhẹ buổi sáng?',
+              options: ['Vitamin A', 'Vitamin C', 'Vitamin D', 'Vitamin K'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Lực nào giữ cho các hành tinh quay quanh Mặt Trời?',
+              options: ['Lực ma sát', 'Lực hấp dẫn', 'Lực đàn hồi', 'Lực đẩy Ác-si-mét'],
+              correctIndex: 1,
+              difficulty: 'Khó',
+            },
+          ],
+          english: [
+            {
+              question: 'Choose the correct form: "She ____ to school by bike every day."',
+              options: ['go', 'goes', 'going', 'went'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'What is the opposite (antonym) of "ancient"?',
+              options: ['old', 'modern', 'historic', 'quiet'],
+              correctIndex: 1,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Which word means "trực thăng cứu hộ" in English?',
+              options: ['Submarine', 'Rescue helicopter', 'Fire truck', 'Ambulance'],
+              correctIndex: 1,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Complete the sentence: "If it rains tomorrow, we ____ at home."',
+              options: ['stay', 'stayed', 'will stay', 'staying'],
+              correctIndex: 2,
+              difficulty: 'Trung bình',
+            },
+            {
+              question: 'Identify the plural form of the word "child":',
+              options: ['childs', 'childes', 'children', 'childrens'],
+              correctIndex: 2,
+              difficulty: 'Dễ',
+            },
+            {
+              question: 'Choose the word whose underlined part sounds different: "book, look, food, foot"',
+              options: ['book', 'look', 'food', 'foot'],
+              correctIndex: 2,
+              difficulty: 'Khó',
+            },
+          ],
+        };
+
+        // ==================== WEB AUDIO SYNTHESIZER ====================
+        class SoundEngine {
+          constructor() {
+            this.ctx = null;
+            this.muted = false;
+          }
+
+          ensureContext() {
+            if (this.muted) return null;
+            if (!this.ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === 'suspended') {
+              this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+          }
+
+          playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0, slideTo = null) {
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), now + duration);
+            }
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          }
+
+          playClick() {
+            this.playTone(720, 0.07, 'triangle', 0.12, 0, 960);
+          }
+
+          playTick(secondsLeft) {
+            const pitch = secondsLeft === 1 ? 1050 : secondsLeft === 2 ? 880 : 740;
+            this.playTone(pitch, 0.09, 'sine', 0.12);
+          }
+
+          playRescueSuccess() {
+            // Subtle rotor pulse + bright ascending major chime
+            this.playRotorWhoosh();
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((f, idx) => {
+              this.playTone(f, 0.24, 'triangle', 0.15, idx * 0.075);
+            });
+          }
+
+          playRotorWhoosh() {
+            const ctx = this.ensureContext();
+            if (!ctx) return;
+            const duration = 0.42;
+            const bufferSize = Math.floor(ctx.sampleRate * duration);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              const t = i / ctx.sampleRate;
+              const chop = 0.5 + 0.5 * Math.sin(2 * Math.PI * 22 * t);
+              data[i] = (Math.random() * 2 - 1) * chop * (1 - t / duration);
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 340;
+            filter.Q.value = 1.4;
+            const gain = ctx.createGain();
+            gain.gain.value = 0.12;
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            noise.start();
+          }
+
+          playError() {
+            this.playTone(230, 0.18, 'sawtooth', 0.1, 0, 150);
+            this.playTone(170, 0.26, 'sawtooth', 0.1, 0.12, 110);
+          }
+
+          playTimeout() {
+            this.playTone(440, 0.12, 'square', 0.08, 0);
+            this.playTone(330, 0.22, 'square', 0.08, 0.14);
+          }
+
+          playVictory() {
+            const fanfare = [
+              { f: 523.25, d: 0.18, t: 0 },
+              { f: 659.25, d: 0.18, t: 0.14 },
+              { f: 783.99, d: 0.18, t: 0.28 },
+              { f: 1046.5, d: 0.48, t: 0.42 },
+              { f: 783.99, d: 0.16, t: 0.65 },
+              { f: 1046.5, d: 0.65, t: 0.8 },
+            ];
+            fanfare.forEach((n) => this.playTone(n.f, n.d, 'triangle', 0.16, n.t));
+          }
+        }
+
+        const sound = new SoundEngine();
+
+        // ==================== APPLICATION STATE ====================
+        const state = {
+          screen: 'HOME', // 'HOME' | 'GAME' | 'VICTORY'
+          phase: 'IDLE', // 'IDLE' | 'QUESTION_ACTIVE' | 'RESOLVING' | 'PAUSED'
+          settings: {
+            redName: 'Phi Đội Đỏ',
+            blueName: 'Phi Đội Xanh',
+            timeLimit: 15,
+            mode: 'simultaneous', // 'simultaneous' | 'fastest'
+            speedBonus: true,
+            shuffleQuestions: false,
+          },
+          bankQuestions: JSON.parse(JSON.stringify(PRESETS.general)),
+          matchQuestions: [],
+          currentIndex: 0,
+          red: {
+            score: 0,
+            rescued: 0,
+            locked: false,
+            selectedSlot: null,
+            selectedOriginalIdx: null,
+            responseMs: 0,
+            map: [0, 1, 2, 3],
+          },
+          blue: {
+            score: 0,
+            rescued: 0,
+            locked: false,
+            selectedSlot: null,
+            selectedOriginalIdx: null,
+            responseMs: 0,
+            map: [0, 1, 2, 3],
+          },
+          history: [],
+          timer: {
+            remainingMs: 15000,
+            totalMs: 15000,
+            lastTickTime: 0,
+            lastWholeSec: 15,
+            rafId: null,
+          },
+          resolveTimeoutId: null,
+        };
+
+        // ==================== UTILITIES ====================
+        function shuffleArray(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function getBasePoints(difficulty) {
+          if (difficulty === 'Khó') return 15;
+          if (difficulty === 'Trung bình') return 12;
+          return 10;
+        }
+
+        // ==================== RESCUE STAGE CANVAS ENGINE ====================
+        class RescueStageCanvas {
+          constructor(canvas) {
+            this.canvas = canvas;
+            this.ctx = canvas.getContext('2d');
+            this.width = 600;
+            this.height = 400;
+            this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+            this.time = 0;
+            this.clouds = [
+              { x: 0.12, y: 0.18, s: 1.0, speed: 0.008 },
+              { x: 0.55, y: 0.12, s: 1.3, speed: 0.005 },
+              { x: 0.85, y: 0.25, s: 0.85, speed: 0.011 },
+            ];
+            this.stars = Array.from({ length: 28 }, (_, i) => ({
+              x: ((i * 73 + 19) % 100) / 100,
+              y: ((i * 41 + 7) % 45) / 100,
+              r: (i % 3 === 0 ? 1.6 : 1.0),
+              phase: i * 0.9,
+            }));
+            this.particles = [];
+            this.floatingTexts = [];
+            this.helicopters = {
+              red: this.createHeliState('red'),
+              blue: this.createHeliState('blue'),
+            };
+            this.totalTarget = 10;
+            this.animLoopId = null;
+            this.lastFrameTs = performance.now();
+            this.resize();
+          }
+
+          createHeliState(side) {
+            return {
+              side,
+              rescued: 0,
+              progress: 0,
+              animMode: 'hover', // 'hover' | 'rescuing' | 'error'
+              animElapsed: 0,
+              animDuration: 1.9,
+              winchProgress: 0,
+              rescuedGuyOffsetY: 0,
+              x: side === 'red' ? 0.18 : 0.82,
+              y: 0.34,
+              targetX: side === 'red' ? 0.18 : 0.82,
+              targetY: 0.34,
+              tilt: 0,
+              lastSparkAt: 0,
+            };
+          }
+
+          reset(totalTarget) {
+            this.totalTarget = Math.max(1, totalTarget);
+            this.particles = [];
+            this.floatingTexts = [];
+            this.helicopters.red = this.createHeliState('red');
+            this.helicopters.blue = this.createHeliState('blue');
+          }
+
+          resize() {
+            const rect = this.canvas.parentElement.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+            this.width = rect.width;
+            this.height = rect.height;
+            this.canvas.width = Math.floor(rect.width * this.dpr);
+            this.canvas.height = Math.floor(rect.height * this.dpr);
+            this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+          }
+
+          getBaseAnchorX(side, rescuedCount) {
+            const ratio = Math.min(1, rescuedCount / this.totalTarget);
+            // Red starts at 0.16 and moves toward center base 0.42; Blue starts at 0.84 -> 0.58
+            return side === 'red' ? 0.16 + ratio * 0.25 : 0.84 - ratio * 0.25;
+          }
+
+          triggerRescue(side, newRescuedCount, pointsEarned) {
+            const h = this.helicopters[side];
+            h.rescued = newRescuedCount;
+            h.animMode = 'rescuing';
+            h.animElapsed = 0;
+            h.animDuration = 2.0;
+            h.winchProgress = 0;
+
+            const textX = (side === 'red' ? 0.24 : 0.76) * this.width;
+            const textY = 0.55 * this.height;
+            this.floatingTexts.push({
+              x: textX,
+              y: textY,
+              vy: -36,
+              life: 1.9,
+              maxLife: 1.9,
+              text: `+1 Đồng đội · +${pointsEarned}đ`,
+              color: side === 'red' ? '#FCA5A5' : '#93C5FD',
+            });
+
+            // Celebratory particles around winch point
+            const px = (side === 'red' ? 0.22 : 0.78) * this.width;
+            const py = 0.68 * this.height;
+            for (let i = 0; i < 20; i++) {
+              const angle = Math.random() * Math.PI * 2;
+              const speed = 35 + Math.random() * 85;
+              this.particles.push({
+                x: px,
+                y: py,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 35,
+                life: 0.9 + Math.random() * 0.5,
+                maxLife: 1.4,
+                size: 2.5 + Math.random() * 3,
+                color: i % 2 === 0 ? '#10B981' : '#FBBF24',
+              });
+            }
+          }
+
+          triggerError(side) {
+            const h = this.helicopters[side];
+            h.animMode = 'error';
+            h.animElapsed = 0;
+            h.animDuration = 0.85;
+            h.lastSparkAt = 0;
+          }
+
+          start() {
+            if (this.animLoopId) return;
+            this.lastFrameTs = performance.now();
+            const loop = (ts) => {
+              const dt = Math.min(0.05, (ts - this.lastFrameTs) / 1000);
+              this.lastFrameTs = ts;
+              this.update(dt);
+              this.render();
+              this.animLoopId = requestAnimationFrame(loop);
+            };
+            this.animLoopId = requestAnimationFrame(loop);
+          }
+
+          stop() {
+            if (this.animLoopId) {
+              cancelAnimationFrame(this.animLoopId);
+              this.animLoopId = null;
+            }
+          }
+
+          update(dt) {
+            this.time += dt;
+            for (const c of this.clouds) {
+              c.x += c.speed * dt;
+              if (c.x > 1.18) c.x = -0.18;
+            }
+
+            ['red', 'blue'].forEach((side) => {
+              const h = this.helicopters[side];
+              const baseAnchorX = this.getBaseAnchorX(side, h.rescued);
+
+              if (h.animMode === 'rescuing') {
+                h.animElapsed += dt;
+                const p = Math.min(1, h.animElapsed / h.animDuration);
+                const islandX = side === 'red' ? 0.22 : 0.78;
+                if (p < 0.28) {
+                  // Swoop toward stranded teammate
+                  const k = p / 0.28;
+                  h.targetX = baseAnchorX + (islandX - baseAnchorX) * k;
+                  h.targetY = 0.34 + 0.08 * k;
+                  h.winchProgress = 0;
+                  h.tilt = side === 'red' ? 0.14 : -0.14;
+                } else if (p < 0.74) {
+                  // Lower cable and pull teammate up
+                  const k = (p - 0.28) / 0.46;
+                  h.targetX = islandX;
+                  h.targetY = 0.42;
+                  h.winchProgress = k < 0.45 ? k / 0.45 : 1 - (k - 0.45) / 0.55;
+                  h.tilt = 0;
+                } else {
+                  // Fly forward toward center base
+                  const k = (p - 0.74) / 0.26;
+                  h.targetX = islandX + (baseAnchorX - islandX) * k;
+                  h.targetY = 0.42 - 0.08 * k;
+                  h.winchProgress = 0;
+                  h.tilt = side === 'red' ? 0.1 : -0.1;
+                }
+
+                if (p >= 1) {
+                  h.animMode = 'hover';
+                  h.winchProgress = 0;
+                  h.tilt = 0;
+                }
+              } else if (h.animMode === 'error') {
+                h.animElapsed += dt;
+                const p = Math.min(1, h.animElapsed / h.animDuration);
+                h.targetX = baseAnchorX + Math.sin(h.animElapsed * 38) * 0.015;
+                h.targetY = 0.34 + Math.cos(h.animElapsed * 28) * 0.014;
+                h.tilt = Math.sin(h.animElapsed * 32) * 0.22;
+
+                if (h.animElapsed - h.lastSparkAt > 0.09) {
+                  h.lastSparkAt = h.animElapsed;
+                  const hx = h.x * this.width;
+                  const hy = h.y * this.height;
+                  for (let i = 0; i < 3; i++) {
+                    this.particles.push({
+                      x: hx + (Math.random() - 0.5) * 24,
+                      y: hy - 6 + (Math.random() - 0.5) * 10,
+                      vx: (Math.random() - 0.5) * 55,
+                      vy: -25 - Math.random() * 35,
+                      life: 0.45 + Math.random() * 0.25,
+                      maxLife: 0.7,
+                      size: i === 0 ? 4.5 : 2.5,
+                      color: i === 0 ? 'rgba(148,163,184,0.65)' : '#F97316',
+                    });
+                  }
+                }
+                if (p >= 1) {
+                  h.animMode = 'hover';
+                  h.tilt = 0;
+                }
+              } else {
+                h.targetX = baseAnchorX;
+                h.targetY = 0.34 + Math.sin(this.time * 2.2 + (side === 'red' ? 0 : 1.7)) * 0.016;
+                h.tilt = Math.sin(this.time * 1.6 + (side === 'red' ? 0 : 1.2)) * 0.03;
+              }
+
+              h.x += (h.targetX - h.x) * Math.min(1, dt * 8);
+              h.y += (h.targetY - h.y) * Math.min(1, dt * 8);
+            });
+
+            // Update particles
+            for (let i = this.particles.length - 1; i >= 0; i--) {
+              const p = this.particles[i];
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+              p.vy += 65 * dt;
+              p.life -= dt;
+              if (p.life <= 0) this.particles.splice(i, 1);
+            }
+
+            // Update floating texts
+            for (let i = this.floatingTexts.length - 1; i >= 0; i--) {
+              const ft = this.floatingTexts[i];
+              ft.y += ft.vy * dt;
+              ft.life -= dt;
+              if (ft.life <= 0) this.floatingTexts.splice(i, 1);
+            }
+          }
+
+          render() {
+            const ctx = this.ctx;
+            const w = this.width;
+            const h = this.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Twilight Rescue Sky Gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.78);
+            skyGrad.addColorStop(0, '#040914');
+            skyGrad.addColorStop(0.55, '#0B1730');
+            skyGrad.addColorStop(1, '#1E293B');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Subtle dusk horizon glow
+            const horizonGlow = ctx.createRadialGradient(w * 0.5, h * 0.74, 10, w * 0.5, h * 0.74, w * 0.55);
+            horizonGlow.addColorStop(0, 'rgba(245, 158, 11, 0.16)');
+            horizonGlow.addColorStop(0.6, 'rgba(14, 165, 233, 0.06)');
+            horizonGlow.addColorStop(1, 'rgba(4, 9, 20, 0)');
+            ctx.fillStyle = horizonGlow;
+            ctx.fillRect(0, 0, w, h);
+
+            // 2. Radar Arc Sweep in upper background
+            ctx.save();
+            ctx.translate(w * 0.5, h * 0.75);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
+            ctx.lineWidth = 1;
+            [0.35, 0.55, 0.75].forEach((r) => {
+              ctx.beginPath();
+              ctx.arc(0, 0, Math.min(w, h) * r, Math.PI, 0);
+              ctx.stroke();
+            });
+            const sweepAngle = Math.PI + ((Math.sin(this.time * 0.7) * 0.5 + 0.5) * Math.PI);
+            const sweepGrad = ctx.createLinearGradient(0, 0, Math.cos(sweepAngle) * w * 0.45, Math.sin(sweepAngle) * h * 0.65);
+            sweepGrad.addColorStop(0, 'rgba(56, 189, 248, 0.15)');
+            sweepGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.strokeStyle = sweepGrad;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(sweepAngle) * w * 0.48, Math.sin(sweepAngle) * h * 0.68);
+            ctx.stroke();
+            ctx.restore();
+
+            // 3. Twinkling Stars
+            for (const s of this.stars) {
+              const alpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(this.time * 1.8 + s.phase));
+              ctx.fillStyle = `rgba(226, 232, 240, ${alpha.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // 4. Drifting Clouds
+            for (const c of this.clouds) {
+              this.drawCloud(c.x * w, c.y * h, c.s);
+            }
+
+            // 5. Searchlight beams from helicopters
+            this.drawSearchlight(this.helicopters.red);
+            this.drawSearchlight(this.helicopters.blue);
+
+            // 6. Ocean Water
+            const seaTop = h * 0.74;
+            const seaGrad = ctx.createLinearGradient(0, seaTop, 0, h);
+            seaGrad.addColorStop(0, '#0B2545');
+            seaGrad.addColorStop(1, '#051124');
+            ctx.fillStyle = seaGrad;
+            ctx.fillRect(0, seaTop, w, h - seaTop);
+
+            // Animated sea waves
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+            ctx.lineWidth = 1.5;
+            for (let row = 0; row < 3; row++) {
+              const wy = seaTop + 12 + row * 18;
+              ctx.beginPath();
+              for (let x = 0; x <= w; x += 18) {
+                const y = wy + Math.sin(x * 0.03 + this.time * (1.8 + row * 0.4) + row) * 2.6;
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+
+            // 7. Islands & Central Helipad Base
+            this.drawDangerIsland(w * 0.18, seaTop + 6, w * 0.24, '#EF4444');
+            this.drawDangerIsland(w * 0.82, seaTop + 6, w * 0.24, '#3B82F6');
+            this.drawCentralBase(w * 0.5, seaTop + 4);
+
+            // 8. Stranded Teammates in High-Vis Reflective Vests
+            const redRemaining = Math.max(0, this.totalTarget - this.helicopters.red.rescued);
+            const blueRemaining = Math.max(0, this.totalTarget - this.helicopters.blue.rescued);
+            this.drawStrandedGroup(w * 0.18, seaTop + 2, redRemaining, 'red');
+            this.drawStrandedGroup(w * 0.82, seaTop + 2, blueRemaining, 'blue');
+
+            // 9. Winch & Rescued Teammate if rescuing
+            this.drawWinchIfActive(this.helicopters.red, seaTop);
+            this.drawWinchIfActive(this.helicopters.blue, seaTop);
+
+            // 10. Helicopters
+            this.drawHelicopter(this.helicopters.red);
+            this.drawHelicopter(this.helicopters.blue);
+
+            // 11. Particles & Floating Texts
+            for (const p of this.particles) {
+              ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            for (const ft of this.floatingTexts) {
+              const alpha = Math.min(1, ft.life / 0.5);
+              ctx.globalAlpha = Math.max(0, alpha);
+              ctx.font = '700 15px "Outfit", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#060B16';
+              ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+              ctx.fillStyle = ft.color;
+              ctx.fillText(ft.text, ft.x, ft.y);
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          drawCloud(cx, cy, scale) {
+            const ctx = this.ctx;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(scale, scale);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.arc(20, -6, 26, 0, Math.PI * 2);
+            ctx.arc(42, 0, 20, 0, Math.PI * 2);
+            ctx.arc(-20, 4, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          drawSearchlight(heli) {
+            const ctx = this.ctx;
+            const hx = heli.x * this.width;
+            const hy = heli.y * this.height + 12;
+            const sway = Math.sin(this.time * 1.5 + (heli.side === 'red' ? 0 : 2)) * 28;
+            const targetX = hx + (heli.side === 'red' ? 22 : -22) + sway;
+            const targetY = this.height * 0.78;
+
+            const grad = ctx.createLinearGradient(hx, hy, targetX, targetY);
+            const tint = heli.side === 'red' ? '254, 215, 170' : '186, 230, 253';
+            grad.addColorStop(0, `rgba(${tint}, 0.22)`);
+            grad.addColorStop(1, `rgba(${tint}, 0.01)`);
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(hx - 4, hy);
+            ctx.lineTo(hx + 4, hy);
+            ctx.lineTo(targetX + 34, targetY);
+            ctx.lineTo(targetX - 34, targetY);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          drawDangerIsland(cx, baseY, spanW, flareColor) {
+            const ctx = this.ctx;
+            const hw = Math.max(58, spanW * 0.55);
+            ctx.save();
+            // Rocky island silhouette
+            ctx.fillStyle = '#1E293B';
+            ctx.beginPath();
+            ctx.moveTo(cx - hw, baseY + 14);
+            ctx.quadraticCurveTo(cx - hw * 0.65, baseY - 14, cx - hw * 0.18, baseY - 12);
+            ctx.quadraticCurveTo(cx + hw * 0.25, baseY - 18, cx + hw, baseY + 14);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.ellipse(cx, baseY + 6, hw * 0.85, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Beacon flare pole
+            const poleX = cx + (flareColor === '#EF4444' ? -hw * 0.58 : hw * 0.58);
+            ctx.strokeStyle = '#64748B';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(poleX, baseY + 2);
+            ctx.lineTo(poleX, baseY - 22);
+            ctx.stroke();
+
+            const pulse = 0.65 + 0.35 * Math.sin(this.time * 5);
+            ctx.fillStyle = flareColor;
+            ctx.globalAlpha = pulse;
+            ctx.beginPath();
+            ctx.arc(poleX, baseY - 23, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = pulse * 0.3;
+            ctx.beginPath();
+            ctx.arc(poleX, baseY - 23, 11, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          drawCentralBase(cx, baseY) {
+            const ctx = this.ctx;
+            ctx.save();
+            // Helipad platform
+            ctx.fillStyle = '#0F172A';
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(cx - 42, baseY - 10, 84, 20, 4);
+            ctx.fill();
+            ctx.stroke();
+
+            // Glowing H pad top
+            ctx.fillStyle = '#F59E0B';
+            ctx.font = '800 13px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('H', cx, baseY);
+
+            // Pad corner lights
+            const blink = 0.5 + 0.5 * Math.sin(this.time * 4);
+            ctx.fillStyle = `rgba(16, 185, 129, ${blink})`;
+            ctx.beginPath();
+            ctx.arc(cx - 35, baseY, 2.5, 0, Math.PI * 2);
+            ctx.arc(cx + 35, baseY, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          drawStrandedGroup(cx, baseY, count, side) {
+            const visibleCount = Math.min(count, 10);
+            if (visibleCount <= 0) return;
+            const spacing = Math.min(16, 110 / Math.max(1, visibleCount));
+            const startX = cx - ((visibleCount - 1) * spacing) / 2;
+            for (let i = 0; i < visibleCount; i++) {
+              const px = startX + i * spacing;
+              const py = baseY - (i % 2 === 0 ? 1 : 4);
+              this.drawTeammateFigure(px, py, i * 0.7 + (side === 'red' ? 0 : 1.5), true);
+            }
+          }
+
+          drawTeammateFigure(x, y, phase, waving = true) {
+            const ctx = this.ctx;
+            ctx.save();
+            ctx.translate(x, y);
+            // Head
+            ctx.fillStyle = '#FDE68A';
+            ctx.beginPath();
+            ctx.arc(0, -15, 3, 0, Math.PI * 2);
+            ctx.fill();
+            // High-vis reflective vest body
+            ctx.fillStyle = '#F97316';
+            ctx.fillRect(-3.2, -11.5, 6.4, 8);
+            // Reflective neon strip
+            ctx.fillStyle = '#BEF264';
+            ctx.fillRect(-3.2, -8.5, 6.4, 2);
+            // Legs
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-1.5, -3.5);
+            ctx.lineTo(-2, 1);
+            ctx.moveTo(1.5, -3.5);
+            ctx.lineTo(2, 1);
+            ctx.stroke();
+            // Waving arms
+            const wave = waving ? Math.sin(this.time * 7 + phase) * 3.5 : 0;
+            ctx.strokeStyle = '#BEF264';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-3, -10);
+            ctx.lineTo(-7, -14 + wave);
+            ctx.moveTo(3, -10);
+            ctx.lineTo(7, -14 - wave);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          drawWinchIfActive(heli, seaTop) {
+            if (heli.animMode !== 'rescuing' || heli.winchProgress <= 0.02) return;
+            const ctx = this.ctx;
+            const hx = heli.x * this.width;
+            const hy = heli.y * this.height + 14;
+            const maxCable = Math.max(40, seaTop - hy - 12);
+            const len = maxCable * heli.winchProgress;
+
+            ctx.save();
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1.8;
+            ctx.setLineDash([4, 2]);
+            ctx.beginPath();
+            ctx.moveTo(hx, hy);
+            ctx.lineTo(hx, hy + len);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Rescue hook glow
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.arc(hx, hy + len, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Teammate being hoisted up!
+            this.drawTeammateFigure(hx, hy + len + 16, 0, false);
+            ctx.restore();
+          }
+
+          drawHelicopter(heli) {
+            const ctx = this.ctx;
+            const hx = heli.x * this.width;
+            const hy = heli.y * this.height;
+            const facing = heli.side === 'red' ? 1 : -1;
+            const primary = heli.side === 'red' ? '#EF4444' : '#3B82F6';
+            const darkShade = heli.side === 'red' ? '#991B1B' : '#1E40AF';
+            const stripe = heli.side === 'red' ? '#FCA5A5' : '#93C5FD';
+
+            ctx.save();
+            ctx.translate(hx, hy);
+            ctx.rotate(heli.tilt);
+            ctx.scale(facing, 1);
+
+            // Landing skids
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-14, 12);
+            ctx.lineTo(-10, 18);
+            ctx.moveTo(10, 12);
+            ctx.lineTo(14, 18);
+            ctx.moveTo(-20, 18);
+            ctx.lineTo(22, 18);
+            ctx.stroke();
+
+            // Tail boom
+            ctx.fillStyle = darkShade;
+            ctx.beginPath();
+            ctx.moveTo(-14, -2);
+            ctx.lineTo(-42, -5);
+            ctx.lineTo(-44, 0);
+            ctx.lineTo(-14, 5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Tail fin
+            ctx.fillStyle = primary;
+            ctx.beginPath();
+            ctx.moveTo(-38, -4);
+            ctx.lineTo(-46, -14);
+            ctx.lineTo(-41, -2);
+            ctx.closePath();
+            ctx.fill();
+
+            // Spinning Tail Rotor
+            const tailAngle = this.time * 26;
+            ctx.save();
+            ctx.translate(-43, -7);
+            ctx.rotate(tailAngle);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, -7);
+            ctx.lineTo(0, 7);
+            ctx.moveTo(-7, 0);
+            ctx.lineTo(7, 0);
+            ctx.stroke();
+            ctx.restore();
+
+            // Main Fuselage
+            ctx.fillStyle = primary;
+            ctx.beginPath();
+            ctx.ellipse(2, 2, 24, 13, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Belly accent
+            ctx.fillStyle = darkShade;
+            ctx.beginPath();
+            ctx.ellipse(2, 7, 20, 6, 0, 0, Math.PI);
+            ctx.fill();
+
+            // Rescue stripe
+            ctx.fillStyle = stripe;
+            ctx.fillRect(-14, 1, 18, 3);
+
+            // Cockpit windshield
+            ctx.fillStyle = '#38BDF8';
+            ctx.beginPath();
+            ctx.moveTo(8, -9);
+            ctx.quadraticCurveTo(25, -7, 24, 3);
+            ctx.lineTo(8, 3);
+            ctx.closePath();
+            ctx.fill();
+            // Glass reflection
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.beginPath();
+            ctx.moveTo(11, -7);
+            ctx.lineTo(17, -5);
+            ctx.lineTo(13, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            // Rotor mast
+            ctx.fillStyle = '#CBD5E1';
+            ctx.fillRect(-2, -16, 4, 7);
+
+            // Spinning Main Rotor Blades (3D perspective oscillation)
+            const bladeSpan = 42 * Math.cos(this.time * 24);
+            ctx.fillStyle = 'rgba(226, 232, 240, 0.14)';
+            ctx.beginPath();
+            ctx.ellipse(0, -16, 44, 3.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#F8FAFC';
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(-bladeSpan, -16);
+            ctx.lineTo(bladeSpan, -16);
+            ctx.stroke();
+
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath();
+            ctx.arc(0, -16, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+          }
+        }
+
+        // ==================== HOME & VICTORY BACKGROUND CANVASES ====================
+        class FireworksCanvas {
+          constructor(canvas) {
+            this.canvas = canvas;
+            this.ctx = canvas.getContext('2d');
+            this.sparks = [];
+            this.rafId = null;
+            this.nextBurstAt = 0;
+          }
+          start() {
+            this.resize();
+            this.sparks = [];
+            this.nextBurstAt = 0;
+            const loop = (ts) => {
+              const w = this.canvas.width;
+              const h = this.canvas.height;
+              this.ctx.fillStyle = 'rgba(6, 11, 22, 0.2)';
+              this.ctx.fillRect(0, 0, w, h);
+
+              if (ts > this.nextBurstAt) {
+                this.spawnBurst(w, h);
+                this.nextBurstAt = ts + 550 + Math.random() * 650;
+              }
+
+              for (let i = this.sparks.length - 1; i >= 0; i--) {
+                const s = this.sparks[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.045;
+                s.life -= 0.016;
+                if (s.life <= 0) {
+                  this.sparks.splice(i, 1);
+                  continue;
+                }
+                this.ctx.globalAlpha = Math.max(0, s.life);
+                this.ctx.fillStyle = s.color;
+                this.ctx.beginPath();
+                this.ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                this.ctx.fill();
+              }
+              this.ctx.globalAlpha = 1;
+              this.rafId = requestAnimationFrame(loop);
+            };
+            this.rafId = requestAnimationFrame(loop);
+          }
+          spawnBurst(w, h) {
+            const cx = w * (0.15 + Math.random() * 0.7);
+            const cy = h * (0.15 + Math.random() * 0.45);
+            const palette = ['#EF4444', '#3B82F6', '#10B981', '#F59E0B', '#38BDF8', '#F472B6'];
+            const color = palette[Math.floor(Math.random() * palette.length)];
+            for (let i = 0; i < 36; i++) {
+              const a = (Math.PI * 2 * i) / 36 + Math.random() * 0.1;
+              const spd = 1.6 + Math.random() * 3.2;
+              this.sparks.push({
+                x: cx,
+                y: cy,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd,
+                life: 0.9 + Math.random() * 0.35,
+                r: 2 + Math.random() * 1.5,
+                color,
+              });
+            }
+          }
+          resize() {
+            this.canvas.width = window.innerWidth;
+            this.canvas.height = window.innerHeight;
+          }
+          stop() {
+            if (this.rafId) {
+              cancelAnimationFrame(this.rafId);
+              this.rafId = null;
+            }
+          }
+        }
+
+        // ==================== DOM REFERENCES ====================
+        const els = {
+          screenHome: document.getElementById('screen-home'),
+          screenGame: document.getElementById('screen-game'),
+          screenVictory: document.getElementById('screen-victory'),
+          homeMetaSummary: document.getElementById('home-meta-summary'),
+          homeRedName: document.getElementById('home-red-name'),
+          homeBlueName: document.getElementById('home-blue-name'),
+          hudRedName: document.getElementById('hud-red-name'),
+          hudBlueName: document.getElementById('hud-blue-name'),
+          hudRedScore: document.getElementById('hud-red-score'),
+          hudBlueScore: document.getElementById('hud-blue-score'),
+          hudRedRescued: document.getElementById('hud-red-rescued'),
+          hudBlueRescued: document.getElementById('hud-blue-rescued'),
+          hudQCurrent: document.getElementById('hud-q-current'),
+          hudQTotal: document.getElementById('hud-q-total'),
+          hudTimerBox: document.getElementById('hud-timer-box'),
+          hudTimerText: document.getElementById('hud-timer-text'),
+          qDifficulty: document.getElementById('q-difficulty'),
+          qPoints: document.getElementById('q-points'),
+          qSpeedNote: document.getElementById('q-speed-note'),
+          qModeLabel: document.getElementById('q-mode-label'),
+          qText: document.getElementById('q-text'),
+          qTimerBar: document.getElementById('q-timer-bar'),
+          panelRedName: document.getElementById('panel-red-name'),
+          panelBlueName: document.getElementById('panel-blue-name'),
+          redStatus: document.getElementById('red-status'),
+          blueStatus: document.getElementById('blue-status'),
+          redOptions: document.getElementById('red-options'),
+          blueOptions: document.getElementById('blue-options'),
+          stageStatusMsg: document.getElementById('stage-status-msg'),
+          stageRemainingMsg: document.getElementById('stage-remaining-msg'),
+          trackRedLabel: document.getElementById('track-red-label'),
+          trackBlueLabel: document.getElementById('track-blue-label'),
+          trackRedBar: document.getElementById('track-red-bar'),
+          trackBlueBar: document.getElementById('track-blue-bar'),
+          trackRedCount: document.getElementById('track-red-count'),
+          trackBlueCount: document.getElementById('track-blue-count'),
+          overlayPause: document.getElementById('overlay-pause'),
+          iconSoundOn: document.getElementById('icon-sound-on'),
+          iconSoundOff: document.getElementById('icon-sound-off'),
+          labelSound: document.getElementById('label-sound'),
+          modalSetup: document.getElementById('modal-setup'),
+          modalReview: document.getElementById('modal-review'),
+          reviewList: document.getElementById('review-list'),
+          setupQCount: document.getElementById('setup-q-count'),
+          activeQCount: document.getElementById('active-q-count'),
+          setupQuestionList: document.getElementById('setup-question-list'),
+          inputRedName: document.getElementById('input-red-name'),
+          inputBlueName: document.getElementById('input-blue-name'),
+          inputTimeLimit: document.getElementById('input-time-limit'),
+          labelTimeLimit: document.getElementById('label-time-limit'),
+          inputSpeedBonus: document.getElementById('input-speed-bonus'),
+          inputShuffleQuestions: document.getElementById('input-shuffle-questions'),
+          inputBulkQuestions: document.getElementById('input-bulk-questions'),
+          bulkParseFeedback: document.getElementById('bulk-parse-feedback'),
+          victoryHeadline: document.getElementById('victory-headline'),
+          victorySubtext: document.getElementById('victory-subtext'),
+          victoryRedName: document.getElementById('victory-red-name'),
+          victoryBlueName: document.getElementById('victory-blue-name'),
+          victoryRedRescued: document.getElementById('victory-red-rescued'),
+          victoryBlueRescued: document.getElementById('victory-blue-rescued'),
+          victoryRedScore: document.getElementById('victory-red-score'),
+          victoryBlueScore: document.getElementById('victory-blue-score'),
+          victoryRedCrown: document.getElementById('victory-red-crown'),
+          victoryBlueCrown: document.getElementById('victory-blue-crown'),
+        };
+
+        const rescueStage = new RescueStageCanvas(document.getElementById('rescue-canvas'));
+        const homeStage = new RescueStageCanvas(document.getElementById('home-bg-canvas'));
+        const fireworks = new FireworksCanvas(document.getElementById('fireworks-canvas'));
+
+        homeStage.reset(10);
+        homeStage.start();
+
+        // ==================== SCREEN NAVIGATION ====================
+        function showScreen(name) {
+          state.screen = name;
+          els.screenHome.classList.toggle('hidden', name !== 'HOME');
+          els.screenGame.classList.toggle('hidden', name !== 'GAME');
+          els.screenVictory.classList.toggle('hidden', name !== 'VICTORY');
+
+          if (name === 'HOME') {
+            homeStage.resize();
+            homeStage.start();
+            rescueStage.stop();
+            fireworks.stop();
+            syncHomeSummary();
+          } else if (name === 'GAME') {
+            homeStage.stop();
+            fireworks.stop();
+            rescueStage.resize();
+            rescueStage.start();
+          } else if (name === 'VICTORY') {
+            homeStage.stop();
+            rescueStage.stop();
+            fireworks.start();
+          }
+        }
+
+        function syncHomeSummary() {
+          const modeLabel =
+            state.settings.mode === 'fastest' ? 'Đội nhanh nhất giành quyền' : 'Cả 2 đội cùng trả lời';
+          els.homeMetaSummary.textContent = `${state.bankQuestions.length} câu hỏi · ${state.settings.timeLimit} giây/câu · ${modeLabel}`;
+          els.homeRedName.textContent = state.settings.redName;
+          els.homeBlueName.textContent = state.settings.blueName;
+        }
+
+        // ==================== GAME FLOW ====================
+        function cleanupTimers() {
+          if (state.timer.rafId) {
+            cancelAnimationFrame(state.timer.rafId);
+            state.timer.rafId = null;
+          }
+          if (state.resolveTimeoutId) {
+            clearTimeout(state.resolveTimeoutId);
+            state.resolveTimeoutId = null;
+          }
+        }
+
+        function startNewGame() {
+          if (state.bankQuestions.length === 0) {
+            openSetupModal('questions');
+            return;
+          }
+          cleanupTimers();
+          sound.ensureContext();
+
+          state.matchQuestions = state.settings.shuffleQuestions
+            ? shuffleArray(state.bankQuestions)
+            : JSON.parse(JSON.stringify(state.bankQuestions));
+          state.currentIndex = 0;
+          state.history = [];
+          state.red.score = 0;
+          state.red.rescued = 0;
+          state.blue.score = 0;
+          state.blue.rescued = 0;
+          state.phase = 'QUESTION_ACTIVE';
+
+          els.overlayPause.classList.add('hidden');
+          rescueStage.reset(state.matchQuestions.length);
+
+          // Update team names across HUD
+          els.hudRedName.textContent = state.settings.redName;
+          els.hudBlueName.textContent = state.settings.blueName;
+          els.panelRedName.textContent = state.settings.redName;
+          els.panelBlueName.textContent = state.settings.blueName;
+          els.trackRedLabel.textContent = state.settings.redName;
+          els.trackBlueLabel.textContent = state.settings.blueName;
+          els.hudQTotal.textContent = state.matchQuestions.length;
+
+          els.qModeLabel.textContent =
+            state.settings.mode === 'fastest'
+              ? 'Chế độ: Đội nhanh nhất giành quyền cứu'
+              : 'Chế độ: Cả 2 đội cùng trả lời';
+          els.qSpeedNote.classList.toggle('hidden', !state.settings.speedBonus);
+
+          showScreen('GAME');
+          updateScoreHUD();
+          loadQuestion(0);
+        }
+
+        function updateScoreHUD() {
+          const total = state.matchQuestions.length;
+          els.hudRedScore.textContent = state.red.score;
+          els.hudBlueScore.textContent = state.blue.score;
+          els.hudRedRescued.textContent = `${state.red.rescued}/${total}`;
+          els.hudBlueRescued.textContent = `${state.blue.rescued}/${total}`;
+          els.trackRedCount.textContent = state.red.rescued;
+          els.trackBlueCount.textContent = state.blue.rescued;
+          els.trackRedBar.style.width = `${(state.red.rescued / Math.max(1, total)) * 100}%`;
+          els.trackBlueBar.style.width = `${(state.blue.rescued / Math.max(1, total)) * 100}%`;
+
+          const maxRescued = Math.max(state.red.rescued, state.blue.rescued);
+          const remainingMission = Math.max(0, total - maxRescued);
+          els.stageRemainingMsg.textContent = `Còn ${remainingMission} lượt giải cứu`;
+        }
+
+        function updateCampaignNarration(customMsg = null) {
+          if (customMsg) {
+            els.stageStatusMsg.textContent = customMsg;
+            return;
+          }
+          const diff = state.red.rescued - state.blue.rescued;
+          if (state.red.rescued === 0 && state.blue.rescued === 0) {
+            els.stageStatusMsg.textContent = 'Hai phi đội xuất kích — đồng đội đang chờ tín hiệu giải cứu!';
+          } else if (diff > 0) {
+            els.stageStatusMsg.textContent = `${state.settings.redName} đang dẫn trước ${diff} đồng đội!`;
+          } else if (diff < 0) {
+            els.stageStatusMsg.textContent = `${state.settings.blueName} đang dẫn trước ${Math.abs(diff)} đồng đội!`;
+          } else {
+            els.stageStatusMsg.textContent = `Hai phi đội đang cân tài cân sức (${state.red.rescued}–${state.blue.rescued} đồng đội)!`;
+          }
+        }
+
+        function loadQuestion(index) {
+          cleanupTimers();
+          state.currentIndex = index;
+          state.phase = 'QUESTION_ACTIVE';
+
+          const q = state.matchQuestions[index];
+          const basePts = getBasePoints(q.difficulty);
+
+          // Independent anti-cheat shuffle for Red & Blue
+          state.red.map = shuffleArray([0, 1, 2, 3]);
+          state.blue.map = shuffleArray([0, 1, 2, 3]);
+          state.red.locked = false;
+          state.red.selectedSlot = null;
+          state.red.selectedOriginalIdx = null;
+          state.red.responseMs = 0;
+          state.blue.locked = false;
+          state.blue.selectedSlot = null;
+          state.blue.selectedOriginalIdx = null;
+          state.blue.responseMs = 0;
+
+          els.hudQCurrent.textContent = index + 1;
+          els.qText.textContent = q.question;
+          els.qPoints.textContent = `+${basePts} điểm`;
+
+          els.qDifficulty.textContent = q.difficulty || 'Trung bình';
+          els.qDifficulty.className =
+            'font-semibold ' +
+            (q.difficulty === 'Khó'
+              ? 'text-red-400'
+              : q.difficulty === 'Trung bình'
+                ? 'text-amber-300'
+                : 'text-emerald-400');
+
+          els.redStatus.textContent = 'Đang chọn...';
+          els.redStatus.className = 'text-xs sm:text-sm font-semibold text-amber-300 whitespace-nowrap shrink-0';
+          els.blueStatus.textContent = 'Đang chọn...';
+          els.blueStatus.className = 'text-xs sm:text-sm font-semibold text-amber-300 whitespace-nowrap shrink-0';
+
+          renderTeamOptions('red');
+          renderTeamOptions('blue');
+          updateCampaignNarration();
+
+          // Start high-precision countdown timer
+          state.timer.totalMs = state.settings.timeLimit * 1000;
+          state.timer.remainingMs = state.timer.totalMs;
+          state.timer.lastWholeSec = state.settings.timeLimit;
+          state.timer.lastTickTime = performance.now();
+          updateTimerUI();
+          runTimerLoop();
+        }
+
+        function renderTeamOptions(side) {
+          const container = side === 'red' ? els.redOptions : els.blueOptions;
+          const q = state.matchQuestions[state.currentIndex];
+          const teamState = state[side];
+          const letters = ['A', 'B', 'C', 'D'];
+          const hotkeys = side === 'red' ? ['1', '2', '3', '4'] : ['7', '8', '9', '0'];
+          const isRed = side === 'red';
+
+          container.innerHTML = '';
+          for (let slot = 0; slot < 4; slot++) {
+            const origIdx = teamState.map[slot];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.side = side;
+            btn.dataset.slot = String(slot);
+            btn.className = `answer-btn w-full h-full px-3 py-2 rounded-xl border text-left flex items-center gap-3 min-h-[48px] focus-visible:outline-none focus-visible:ring-2 ${
+              isRed
+                ? 'bg-slate-900/90 hover:bg-red-950/50 border-slate-700 hover:border-red-400/60 focus-visible:ring-red-400'
+                : 'bg-slate-900/90 hover:bg-blue-950/50 border-slate-700 hover:border-blue-400/60 focus-visible:ring-blue-400'
+            }`;
+
+            const badge = document.createElement('span');
+            badge.className = `shrink-0 w-9 h-9 rounded-lg flex flex-col items-center justify-center font-mono font-bold leading-none border ${
+              isRed
+                ? 'bg-red-500/15 border-red-400/40 text-red-200'
+                : 'bg-blue-500/15 border-blue-400/40 text-blue-200'
+            }`;
+            badge.innerHTML = `<span class="text-xs">${hotkeys[slot]}</span><span class="text-[10px] opacity-70">${letters[slot]}</span>`;
+
+            const textSpan = document.createElement('span');
+            textSpan.className =
+              'flex-1 text-sm sm:text-base font-semibold text-slate-100 leading-snug line-clamp-3 break-words';
+            textSpan.textContent = q.options[origIdx];
+
+            const stateIcon = document.createElement('span');
+            stateIcon.className = 'shrink-0 text-sm font-bold hidden';
+
+            btn.appendChild(badge);
+            btn.appendChild(textSpan);
+            btn.appendChild(stateIcon);
+
+            btn.addEventListener('click', () => handleTeamAnswer(side, slot));
+            container.appendChild(btn);
+          }
+        }
+
+        function runTimerLoop() {
+          const tick = (now) => {
+            if (state.phase !== 'QUESTION_ACTIVE') return;
+            const elapsed = now - state.timer.lastTickTime;
+            state.timer.lastTickTime = now;
+            state.timer.remainingMs = Math.max(0, state.timer.remainingMs - elapsed);
+
+            const wholeSec = Math.ceil(state.timer.remainingMs / 1000);
+            if (wholeSec < state.timer.lastWholeSec) {
+              state.timer.lastWholeSec = wholeSec;
+              if (wholeSec >= 1 && wholeSec <= 3) {
+                sound.playTick(wholeSec);
+              }
+            }
+
+            updateTimerUI();
+
+            if (state.timer.remainingMs <= 0) {
+              resolveRound(true);
+              return;
+            }
+            state.timer.rafId = requestAnimationFrame(tick);
+          };
+          state.timer.rafId = requestAnimationFrame(tick);
+        }
+
+        function updateTimerUI() {
+          const ratio = Math.max(0, Math.min(1, state.timer.remainingMs / state.timer.totalMs));
+          const secDisplay = Math.ceil(state.timer.remainingMs / 1000);
+          els.hudTimerText.textContent = `${secDisplay}s`;
+          els.qTimerBar.style.transform = `scaleX(${ratio})`;
+
+          let barColor = 'bg-emerald-500';
+          let boxColor = 'text-emerald-400 border-slate-700';
+          if (ratio <= 0.25) {
+            barColor = 'bg-red-500';
+            boxColor = 'text-red-400 border-red-500/60';
+          } else if (ratio <= 0.5) {
+            barColor = 'bg-amber-400';
+            boxColor = 'text-amber-300 border-amber-500/50';
+          }
+          els.qTimerBar.className = `h-full w-full ${barColor} origin-left transition-colors duration-200`;
+          els.hudTimerBox.className = `px-3 py-1 rounded-lg bg-slate-900 border flex items-center gap-1.5 font-mono font-bold text-sm sm:text-base tabular-nums whitespace-nowrap ${boxColor}`;
+        }
+
+        function handleTeamAnswer(side, slot) {
+          if (state.screen !== 'GAME' || state.phase !== 'QUESTION_ACTIVE') return;
+          const team = state[side];
+          if (team.locked) return;
+
+          sound.playClick();
+          team.locked = true;
+          team.selectedSlot = slot;
+          team.selectedOriginalIdx = team.map[slot];
+          team.responseMs = state.timer.totalMs - state.timer.remainingMs;
+
+          // Lock UI for this side without revealing right/wrong yet
+          const container = side === 'red' ? els.redOptions : els.blueOptions;
+          const buttons = container.querySelectorAll('button');
+          buttons.forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === slot) {
+              btn.classList.add(
+                side === 'red' ? 'ring-2' : 'ring-2',
+                side === 'red' ? 'ring-red-400' : 'ring-blue-400',
+                side === 'red' ? 'bg-red-500/20' : 'bg-blue-500/20'
+              );
+            } else {
+              btn.classList.add('opacity-45');
+            }
+          });
+
+          const statusEl = side === 'red' ? els.redStatus : els.blueStatus;
+          statusEl.textContent = 'Đã khóa tín hiệu';
+          statusEl.className = 'text-xs sm:text-sm font-semibold text-sky-300 whitespace-nowrap shrink-0';
+
+          // Check resolution trigger
+          if (state.settings.mode === 'fastest') {
+            resolveRound(false);
+          } else if (state.red.locked && state.blue.locked) {
+            resolveRound(false);
+          }
+        }
+
+        function resolveRound(isTimeout) {
+          if (state.phase !== 'QUESTION_ACTIVE') return;
+          state.phase = 'RESOLVING';
+          if (state.timer.rafId) {
+            cancelAnimationFrame(state.timer.rafId);
+            state.timer.rafId = null;
+          }
+
+          const q = state.matchQuestions[state.currentIndex];
+          const basePts = getBasePoints(q.difficulty);
+
+          const evaluateSide = (side) => {
+            const team = state[side];
+            const answered = team.locked && team.selectedOriginalIdx !== null;
+            const correct = answered && team.selectedOriginalIdx === q.correctIndex;
+            let earned = 0;
+
+            if (correct) {
+              team.rescued += 1;
+              let bonus = 0;
+              if (state.settings.speedBonus) {
+                const remainRatio = Math.max(0, 1 - team.responseMs / state.timer.totalMs);
+                bonus = Math.round(remainRatio * 5);
+              }
+              earned = basePts + bonus;
+              team.score += earned;
+            }
+            return { answered, correct, earned };
+          };
+
+          const redRes = evaluateSide('red');
+          const blueRes = evaluateSide('blue');
+
+          // Highlight answers on both panels
+          revealPanel('red', q.correctIndex, redRes, isTimeout);
+          revealPanel('blue', q.correctIndex, blueRes, isTimeout);
+
+          // Trigger helicopter animations & sound effects
+          if (redRes.correct) {
+            rescueStage.triggerRescue('red', state.red.rescued, redRes.earned);
+          } else if (redRes.answered || (state.settings.mode === 'simultaneous' && isTimeout)) {
+            rescueStage.triggerError('red');
+          }
+
+          if (blueRes.correct) {
+            rescueStage.triggerRescue('blue', state.blue.rescued, blueRes.earned);
+          } else if (blueRes.answered || (state.settings.mode === 'simultaneous' && isTimeout)) {
+            rescueStage.triggerError('blue');
+          }
+
+          if (redRes.correct || blueRes.correct) {
+            sound.playRescueSuccess();
+          } else if (isTimeout && !redRes.answered && !blueRes.answered) {
+            sound.playTimeout();
+          } else {
+            sound.playError();
+          }
+
+          // Narrative message
+          if (redRes.correct && blueRes.correct) {
+            updateCampaignNarration('Cả hai phi đội đều xuất sắc giải cứu thành công!');
+          } else if (redRes.correct) {
+            updateCampaignNarration(`${state.settings.redName} giải cứu thành công +1 đồng đội!`);
+          } else if (blueRes.correct) {
+            updateCampaignNarration(`${state.settings.blueName} giải cứu thành công +1 đồng đội!`);
+          } else if (isTimeout) {
+            updateCampaignNarration('Hết thời gian — chưa đội nào giải cứu được đồng đội ở lượt này.');
+          } else {
+            updateCampaignNarration('Trả lời chưa chính xác — trực thăng gặp nhiễu động!');
+          }
+
+          // Save round to review history
+          state.history.push({
+            question: q.question,
+            options: q.options,
+            correctIndex: q.correctIndex,
+            difficulty: q.difficulty,
+            redPicked: state.red.selectedOriginalIdx,
+            redCorrect: redRes.correct,
+            bluePicked: state.blue.selectedOriginalIdx,
+            blueCorrect: blueRes.correct,
+          });
+
+          updateScoreHUD();
+
+          // Wait 2.5s then move to next question or victory
+          state.resolveTimeoutId = setTimeout(() => {
+            if (state.currentIndex + 1 < state.matchQuestions.length) {
+              loadQuestion(state.currentIndex + 1);
+            } else {
+              finishGame();
+            }
+          }, 2500);
+        }
+
+        function revealPanel(side, correctOrigIdx, res, isTimeout) {
+          const container = side === 'red' ? els.redOptions : els.blueOptions;
+          const team = state[side];
+          const buttons = container.querySelectorAll('button');
+          const statusEl = side === 'red' ? els.redStatus : els.blueStatus;
+
+          buttons.forEach((btn, slot) => {
+            btn.disabled = true;
+            btn.classList.remove('opacity-45', 'ring-2', 'ring-red-400', 'ring-blue-400', 'bg-red-500/20', 'bg-blue-500/20');
+            const origIdx = team.map[slot];
+            const iconSpan = btn.lastElementChild;
+
+            if (origIdx === correctOrigIdx) {
+              btn.classList.add('bg-emerald-500/25', 'border-emerald-400', 'ring-2', 'ring-emerald-400');
+              iconSpan.textContent = '✓ ĐÚNG';
+              iconSpan.className = 'shrink-0 text-xs font-bold text-emerald-300';
+            } else if (slot === team.selectedSlot && !res.correct) {
+              btn.classList.add('bg-red-500/25', 'border-red-400', 'ring-2', 'ring-red-400');
+              iconSpan.textContent = '✕ SAI';
+              iconSpan.className = 'shrink-0 text-xs font-bold text-red-300';
+            } else {
+              btn.classList.add('opacity-40');
+            }
+          });
+
+          if (res.correct) {
+            statusEl.textContent = `Chính xác! +${res.earned}đ`;
+            statusEl.className = 'text-xs sm:text-sm font-bold text-emerald-400 whitespace-nowrap shrink-0';
+          } else if (res.answered) {
+            statusEl.textContent = 'Chưa chính xác';
+            statusEl.className = 'text-xs sm:text-sm font-bold text-red-400 whitespace-nowrap shrink-0';
+          } else if (isTimeout) {
+            statusEl.textContent = 'Hết giờ';
+            statusEl.className = 'text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap shrink-0';
+          } else {
+            statusEl.textContent = 'Chưa kịp chọn';
+            statusEl.className = 'text-xs sm:text-sm font-semibold text-slate-400 whitespace-nowrap shrink-0';
+          }
+        }
+
+        function finishGame() {
+          cleanupTimers();
+          state.phase = 'IDLE';
+          sound.playVictory();
+
+          const total = state.matchQuestions.length;
+          const rRes = state.red.rescued;
+          const bRes = state.blue.rescued;
+          const rPts = state.red.score;
+          const bPts = state.blue.score;
+
+          els.victoryRedName.textContent = state.settings.redName;
+          els.victoryBlueName.textContent = state.settings.blueName;
+          els.victoryRedRescued.textContent = `${rRes} / ${total}`;
+          els.victoryBlueRescued.textContent = `${bRes} / ${total}`;
+          els.victoryRedScore.textContent = `${rPts} điểm`;
+          els.victoryBlueScore.textContent = `${bPts} điểm`;
+
+          let winner = 'tie';
+          if (rRes > bRes || (rRes === bRes && rPts > bPts)) winner = 'red';
+          else if (bRes > rRes || (bRes === rRes && bPts > rPts)) winner = 'blue';
+
+          els.victoryRedCrown.classList.toggle('hidden', winner !== 'red');
+          els.victoryBlueCrown.classList.toggle('hidden', winner !== 'blue');
+
+          if (winner === 'red') {
+            els.victoryHeadline.textContent = `${state.settings.redName} Chiến Thắng!`;
+            els.victorySubtext.textContent = `Đã giải cứu xuất sắc ${rRes} đồng đội và ghi ${rPts} điểm.`;
+          } else if (winner === 'blue') {
+            els.victoryHeadline.textContent = `${state.settings.blueName} Chiến Thắng!`;
+            els.victorySubtext.textContent = `Đã giải cứu xuất sắc ${bRes} đồng đội và ghi ${bPts} điểm.`;
+          } else {
+            els.victoryHeadline.textContent = 'Hai Phi Đội Hòa Nhau Đầy Kịch Tính!';
+            els.victorySubtext.textContent = `Cả hai đội cùng giải cứu ${rRes} đồng đội với ${rPts} điểm.`;
+          }
+
+          showScreen('VICTORY');
+        }
+
+        // ==================== PAUSE / SOUND ====================
+        function togglePause() {
+          if (state.screen !== 'GAME') return;
+          if (state.phase === 'QUESTION_ACTIVE') {
+            state.phase = 'PAUSED';
+            if (state.timer.rafId) {
+              cancelAnimationFrame(state.timer.rafId);
+              state.timer.rafId = null;
+            }
+            els.overlayPause.classList.remove('hidden');
+          } else if (state.phase === 'PAUSED') {
+            state.phase = 'QUESTION_ACTIVE';
+            state.timer.lastTickTime = performance.now();
+            els.overlayPause.classList.add('hidden');
+            runTimerLoop();
+          }
+        }
+
+        function toggleMute() {
+          sound.muted = !sound.muted;
+          els.iconSoundOn.classList.toggle('hidden', sound.muted);
+          els.iconSoundOff.classList.toggle('hidden', !sound.muted);
+          els.labelSound.textContent = sound.muted ? 'Đã tắt' : 'Âm thanh';
+        }
+
+        // ==================== PARALLEL KEYBOARD CONTROLS ====================
+        window.addEventListener('keydown', (e) => {
+          if (e.repeat) return;
+          // Ignore shortcuts when typing in inputs or modal is open
+          const tag = document.activeElement?.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          if (!els.modalSetup.classList.contains('hidden') || !els.modalReview.classList.contains('hidden')) {
+            if (e.code === 'Escape') {
+              els.modalSetup.classList.add('hidden');
+              els.modalReview.classList.add('hidden');
+            }
+            return;
+          }
+
+          if (state.screen !== 'GAME') return;
+
+          if (e.code === 'Space' && (state.phase === 'QUESTION_ACTIVE' || state.phase === 'PAUSED')) {
+            e.preventDefault();
+            togglePause();
+            return;
+          }
+
+          if (state.phase !== 'QUESTION_ACTIVE') return;
+
+          // Use e.code so keys work even when Vietnamese IME (Telex/VNI) is enabled!
+          const redMap = {
+            Digit1: 0,
+            Digit2: 1,
+            Digit3: 2,
+            Digit4: 3,
+          };
+          const blueMap = {
+            Digit7: 0,
+            Digit8: 1,
+            Digit9: 2,
+            Digit0: 3,
+            Numpad7: 0,
+            Numpad8: 1,
+            Numpad9: 2,
+            Numpad0: 3,
+          };
+
+          if (e.code in redMap) {
+            e.preventDefault();
+            handleTeamAnswer('red', redMap[e.code]);
+          } else if (e.code in blueMap) {
+            e.preventDefault();
+            handleTeamAnswer('blue', blueMap[e.code]);
+          }
+        });
+
+        // ==================== TEACHER SETUP & BULK IMPORT ====================
+        function openSetupModal(tab = 'settings') {
+          if (state.screen === 'GAME' && state.phase === 'QUESTION_ACTIVE') {
+            togglePause();
+          }
+          els.inputRedName.value = state.settings.redName;
+          els.inputBlueName.value = state.settings.blueName;
+          els.inputTimeLimit.value = state.settings.timeLimit;
+          els.labelTimeLimit.textContent = `${state.settings.timeLimit} giây`;
+          els.inputSpeedBonus.checked = state.settings.speedBonus;
+          els.inputShuffleQuestions.checked = state.settings.shuffleQuestions;
+
+          document.querySelectorAll('input[name="game-mode"]').forEach((r) => {
+            r.checked = r.value === state.settings.mode;
+          });
+
+          switchSetupTab(tab);
+          renderSetupQuestionList();
+          els.modalSetup.classList.remove('hidden');
+        }
+
+        function switchSetupTab(tab) {
+          const isSettings = tab === 'settings';
+          document.getElementById('tab-panel-settings').classList.toggle('hidden', !isSettings);
+          document.getElementById('tab-panel-questions').classList.toggle('hidden', isSettings);
+
+          document.getElementById('tab-btn-settings').className = isSettings
+            ? 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-colors whitespace-nowrap'
+            : 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap';
+
+          document.getElementById('tab-btn-questions').className = !isSettings
+            ? 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold bg-sky-500 text-slate-950 transition-colors whitespace-nowrap'
+            : 'px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors whitespace-nowrap';
+        }
+
+        function renderSetupQuestionList() {
+          const count = state.bankQuestions.length;
+          els.setupQCount.textContent = count;
+          els.activeQCount.textContent = count;
+
+          if (count === 0) {
+            els.setupQuestionList.innerHTML =
+              '<div class="text-sm text-amber-300 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">Chưa có câu hỏi nào. Hãy chọn bộ câu hỏi mẫu hoặc dán danh sách câu hỏi ở trên.</div>';
+            return;
+          }
+
+          els.setupQuestionList.innerHTML = state.bankQuestions
+            .map((q, idx) => {
+              const letters = ['A', 'B', 'C', 'D'];
+              return `
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-start justify-between gap-3">
+                  <div class="min-w-0 space-y-1">
+                    <div class="text-xs text-slate-400 flex items-center gap-2">
+                      <span class="font-bold text-sky-300">Câu ${idx + 1}</span>
+                      <span>·</span>
+                      <span>${escapeHtml(q.difficulty || 'Trung bình')}</span>
+                      <span>·</span>
+                      <span class="text-emerald-400 font-semibold">Đúng: ${letters[q.correctIndex]} (${escapeHtml(q.options[q.correctIndex])})</span>
+                    </div>
+                    <div class="text-sm font-medium text-white">${escapeHtml(q.question)}</div>
+                  </div>
+                  <button
+                    type="button"
+                    data-del-idx="${idx}"
+                    class="del-q-btn shrink-0 px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/30 text-red-300 text-xs font-semibold"
+                  >
+                    Xóa
+                  </button>
+                </div>
+              `;
+            })
+            .join('');
+
+          els.setupQuestionList.querySelectorAll('.del-q-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.delIdx);
+              state.bankQuestions.splice(idx, 1);
+              renderSetupQuestionList();
+              syncHomeSummary();
+            });
+          });
+        }
+
+        function parseBulkQuestions(rawText) {
+          const text = rawText.trim();
+          if (!text) return { questions: [], error: 'Vui lòng nhập nội dung câu hỏi.' };
+
+          // 1. Try JSON array
+          if (text.startsWith('[') || text.startsWith('{')) {
+            try {
+              const parsed = JSON.parse(text);
+              const arr = Array.isArray(parsed) ? parsed : [parsed];
+              const valid = arr
+                .filter((item) => item && item.question && Array.isArray(item.options) && item.options.length >= 4)
+                .map((item) => ({
+                  question: String(item.question).trim(),
+                  options: item.options.slice(0, 4).map((o) => String(o).trim()),
+                  correctIndex: Math.max(0, Math.min(3, Number(item.correctIndex) || 0)),
+                  difficulty: ['Dễ', 'Trung bình', 'Khó'].includes(item.difficulty) ? item.difficulty : 'Trung bình',
+                }));
+              if (valid.length > 0) return { questions: valid, error: null };
+            } catch (_) {
+              return { questions: [], error: 'Định dạng JSON chưa hợp lệ.' };
+            }
+          }
+
+          // 2. Line-by-line Pipe (|) or CSV
+          const lines = text
+            .split(/\r?\n/)
+            .map((l) => l.trim())
+            .filter(Boolean);
+          const result = [];
+
+          for (const line of lines) {
+            const parts = line.includes('|')
+              ? line.split('|').map((s) => s.trim())
+              : splitCsvLine(line);
+
+            if (parts.length < 6) continue;
+            const [question, oA, oB, oC, oD, ansRaw, diffRaw] = parts;
+            if (!question || !oA || !oB || !oC || !oD) continue;
+
+            // Skip header row if CSV has header
+            if (question.toLowerCase() === 'câu hỏi' || question.toLowerCase() === 'question') continue;
+
+            let correctIndex = 0;
+            const ans = (ansRaw || '').trim().toUpperCase();
+            if (ans === 'A' || ans === '1') correctIndex = 0;
+            else if (ans === 'B' || ans === '2') correctIndex = 1;
+            else if (ans === 'C' || ans === '3') correctIndex = 2;
+            else if (ans === 'D' || ans === '4') correctIndex = 3;
+            else continue;
+
+            const diffNorm = (diffRaw || '').trim();
+            const difficulty = ['Dễ', 'Trung bình', 'Khó'].includes(diffNorm) ? diffNorm : 'Trung bình';
+
+            result.push({
+              question,
+              options: [oA, oB, oC, oD],
+              correctIndex,
+              difficulty,
+            });
+          }
+
+          if (result.length === 0) {
+            return {
+              questions: [],
+              error: 'Không nhận diện được câu hỏi hợp lệ. Hãy kiểm tra mẫu: Câu hỏi | A | B | C | D | A/B/C/D',
+            };
+          }
+          return { questions: result, error: null };
+        }
+
+        function splitCsvLine(line) {
+          const out = [];
+          let cur = '';
+          let inQuotes = false;
+          for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+              inQuotes = !inQuotes;
+            } else if (ch === ',' && !inQuotes) {
+              out.push(cur.trim());
+              cur = '';
+            } else {
+              cur += ch;
+            }
+          }
+          out.push(cur.trim());
+          return out;
+        }
+
+        function saveSetupSettings() {
+          state.settings.redName = els.inputRedName.value.trim() || 'Phi Đội Đỏ';
+          state.settings.blueName = els.inputBlueName.value.trim() || 'Phi Đội Xanh';
+          state.settings.timeLimit = Math.max(5, Math.min(30, Number(els.inputTimeLimit.value) || 15));
+          const checkedMode = document.querySelector('input[name="game-mode"]:checked');
+          state.settings.mode = checkedMode ? checkedMode.value : 'simultaneous';
+          state.settings.speedBonus = els.inputSpeedBonus.checked;
+          state.settings.shuffleQuestions = els.inputShuffleQuestions.checked;
+          syncHomeSummary();
+        }
+
+        // ==================== REVIEW ANSWERS MODAL ====================
+        function openReviewModal() {
+          const letters = ['A', 'B', 'C', 'D'];
+          els.reviewList.innerHTML = state.history
+            .map((item, idx) => {
+              const redText =
+                item.redPicked === null
+                  ? '<span class="text-slate-400">Chưa chọn</span>'
+                  : `<span class="${item.redCorrect ? 'text-emerald-400 font-semibold' : 'text-red-400 font-semibold'}">${escapeHtml(item.options[item.redPicked])} (${item.redCorrect ? 'Đúng' : 'Sai'})</span>`;
+              const blueText =
+                item.bluePicked === null
+                  ? '<span class="text-slate-400">Chưa chọn</span>'
+                  : `<span class="${item.blueCorrect ? 'text-emerald-400 font-semibold' : 'text-red-400 font-semibold'}">${escapeHtml(item.options[item.bluePicked])} (${item.blueCorrect ? 'Đúng' : 'Sai'})</span>`;
+
+              return `
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span class="font-bold text-sky-300">Câu ${idx + 1} · ${escapeHtml(item.difficulty)}</span>
+                    <span class="text-emerald-400 font-semibold">Đáp án đúng: ${letters[item.correctIndex]}. ${escapeHtml(item.options[item.correctIndex])}</span>
+                  </div>
+                  <div class="text-sm sm:text-base font-semibold text-white">${escapeHtml(item.question)}</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs sm:text-sm">
+                    <div class="px-3 py-2 rounded-lg bg-red-950/30 border border-red-500/25">
+                      <span class="text-red-300 font-semibold">${escapeHtml(state.settings.redName)}:</span> ${redText}
+                    </div>
+                    <div class="px-3 py-2 rounded-lg bg-blue-950/30 border border-blue-500/25">
+                      <span class="text-blue-300 font-semibold">${escapeHtml(state.settings.blueName)}:</span> ${blueText}
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+          els.modalReview.classList.remove('hidden');
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.getElementById('btn-start-game').addEventListener('click', startNewGame);
+        document.getElementById('btn-home-setup').addEventListener('click', () => openSetupModal('settings'));
+        document.getElementById('btn-open-questions').addEventListener('click', () => openSetupModal('questions'));
+        document.getElementById('btn-close-setup').addEventListener('click', () => {
+          saveSetupSettings();
+          els.modalSetup.classList.add('hidden');
+        });
+        document.getElementById('btn-save-and-play').addEventListener('click', () => {
+          saveSetupSettings();
+          if (state.bankQuestions.length === 0) {
+            switchSetupTab('questions');
+            els.bulkParseFeedback.textContent = 'Cần ít nhất 1 câu hỏi để bắt đầu!';
+            els.bulkParseFeedback.className = 'text-xs text-red-400 font-semibold';
+            return;
+          }
+          els.modalSetup.classList.add('hidden');
+          startNewGame();
+        });
+
+        document.getElementById('tab-btn-settings').addEventListener('click', () => switchSetupTab('settings'));
+        document.getElementById('tab-btn-questions').addEventListener('click', () => switchSetupTab('questions'));
+
+        els.inputTimeLimit.addEventListener('input', () => {
+          els.labelTimeLimit.textContent = `${els.inputTimeLimit.value} giây`;
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.preset;
+            if (PRESETS[key]) {
+              state.bankQuestions = JSON.parse(JSON.stringify(PRESETS[key]));
+              renderSetupQuestionList();
+              syncHomeSummary();
+              els.bulkParseFeedback.textContent = `Đã nạp ${state.bankQuestions.length} câu hỏi mẫu.`;
+              els.bulkParseFeedback.className = 'text-xs text-emerald-400 font-semibold';
+            }
+          });
+        });
+
+        document.getElementById('btn-bulk-replace').addEventListener('click', () => {
+          const { questions, error } = parseBulkQuestions(els.inputBulkQuestions.value);
+          if (error) {
+            els.bulkParseFeedback.textContent = error;
+            els.bulkParseFeedback.className = 'text-xs text-red-400 font-semibold';
+            return;
+          }
+          state.bankQuestions = questions;
+          renderSetupQuestionList();
+          syncHomeSummary();
+          els.bulkParseFeedback.textContent = `Đã thay thế bằng ${questions.length} câu hỏi hợp lệ!`;
+          els.bulkParseFeedback.className = 'text-xs text-emerald-400 font-semibold';
+        });
+
+        document.getElementById('btn-bulk-append').addEventListener('click', () => {
+          const { questions, error } = parseBulkQuestions(els.inputBulkQuestions.value);
+          if (error) {
+            els.bulkParseFeedback.textContent = error;
+            els.bulkParseFeedback.className = 'text-xs text-red-400 font-semibold';
+            return;
+          }
+          state.bankQuestions = state.bankQuestions.concat(questions);
+          renderSetupQuestionList();
+          syncHomeSummary();
+          els.bulkParseFeedback.textContent = `Đã thêm ${questions.length} câu hỏi (Tổng: ${state.bankQuestions.length} câu).`;
+          els.bulkParseFeedback.className = 'text-xs text-emerald-400 font-semibold';
+        });
+
+        document.getElementById('btn-export-current-txt').addEventListener('click', () => {
+          const letters = ['A', 'B', 'C', 'D'];
+          els.inputBulkQuestions.value = state.bankQuestions
+            .map(
+              (q) =>
+                `${q.question} | ${q.options[0]} | ${q.options[1]} | ${q.options[2]} | ${q.options[3]} | ${letters[q.correctIndex]} | ${q.difficulty || 'Trung bình'}`
+            )
+            .join('\n');
+          els.bulkParseFeedback.textContent = 'Đã đưa toàn bộ câu hỏi hiện tại vào ô chỉnh sửa.';
+          els.bulkParseFeedback.className = 'text-xs text-sky-300 font-semibold';
+        });
+
+        document.getElementById('btn-download-sample').addEventListener('click', () => {
+          const sampleTxt = [
+            '# Định dạng: Câu hỏi | Đáp án A | Đáp án B | Đáp án C | Đáp án D | Đáp án đúng (A/B/C/D) | Độ khó (Dễ/Trung bình/Khó)',
+            'Thủ đô của Việt Nam là thành phố nào? | TP. Hồ Chí Minh | Hà Nội | Đà Nẵng | Hải Phòng | B | Dễ',
+            '15 × 12 bằng bao nhiêu? | 160 | 170 | 180 | 190 | C | Trung bình',
+            'Nguyên tố hóa học nào có ký hiệu là O? | Vàng | Oxy | Bạc | Sắt | B | Dễ',
+            'Trong máy tính, CPU là viết tắt của cụm từ nào? | Central Processing Unit | Computer Personal Unit | Core Power Utility | Control Panel Unit | A | Khó',
+          ].join('\n');
+          const blob = new Blob([sampleTxt], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'mau_cau_hoi_truc_thang_giai_cuu.txt';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('btn-download-html').addEventListener('click', () => {
+          // Strip Vite dev client script if present when downloading standalone single HTML file
+          const cleanHtml = PRISTINE_HTML.replace(
+            /<script type="module" src="\/@vite\/client"><\/script>\s*/gi,
+            ''
+          );
+          const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'truc_thang_giai_cuu_dong_doi.html';
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        // Gameplay HUD buttons
+        document.getElementById('btn-sound-toggle').addEventListener('click', toggleMute);
+        document.getElementById('btn-pause-toggle').addEventListener('click', togglePause);
+        document.getElementById('btn-resume-game').addEventListener('click', togglePause);
+        document.getElementById('btn-pause-restart').addEventListener('click', startNewGame);
+        document.getElementById('btn-pause-home').addEventListener('click', () => {
+          cleanupTimers();
+          state.phase = 'IDLE';
+          els.overlayPause.classList.add('hidden');
+          showScreen('HOME');
+        });
+        document.getElementById('btn-game-settings').addEventListener('click', () => {
+          cleanupTimers();
+          state.phase = 'IDLE';
+          els.overlayPause.classList.add('hidden');
+          showScreen('HOME');
+        });
+
+        // Victory screen buttons
+        document.getElementById('btn-play-again').addEventListener('click', startNewGame);
+        document.getElementById('btn-review-answers').addEventListener('click', openReviewModal);
+        document.getElementById('btn-close-review').addEventListener('click', () => {
+          els.modalReview.classList.add('hidden');
+        });
+        document.getElementById('btn-victory-home').addEventListener('click', () => showScreen('HOME'));
+
+        window.addEventListener('resize', () => {
+          if (state.screen === 'GAME') rescueStage.resize();
+          if (state.screen === 'HOME') homeStage.resize();
+          if (state.screen === 'VICTORY') fireworks.resize();
+        });
+
+        syncHomeSummary();
+      })();
+    </script></body></html>
